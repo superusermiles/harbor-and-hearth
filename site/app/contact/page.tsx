@@ -3,7 +3,25 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact Harbor & Hearth | Book Dinner in Portland Maine',
   description:
-    'Contact Harbor & Hearth in Portland, Maine, for reservations, private dining inquiries, hours, directions, and restaurant visit details in the Old Port.',
+    'Contact Harbor & Hearth to book dinner in Portland, Maine, ask about private dining, check restaurant hours, and plan your visit to the Old Port.',
+  keywords: [
+    'contact Harbor and Hearth',
+    'book dinner Portland Maine',
+    'restaurant hours Portland Maine',
+    'private dining inquiry Portland Maine',
+    'Old Port restaurant contact',
+  ],
+  openGraph: {
+    title: 'Contact Harbor & Hearth | Book Dinner in Portland Maine',
+    description:
+      'Contact Harbor & Hearth in Portland, Maine for reservations, private dining inquiries, hours, and visit details in the Old Port.',
+    url: 'https://harbor-and-hearth.vercel.app/contact/',
+  },
+  twitter: {
+    title: 'Contact Harbor & Hearth | Book Dinner in Portland Maine',
+    description:
+      'Contact Harbor & Hearth in Portland, Maine for reservations, private dining inquiries, hours, and visit details in the Old Port.',
+  },
   alternates: { canonical: '/contact/' },
 };
 
@@ -65,7 +83,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-4">
           {contactCards.map((card) => (
             <article key={card.title} className="rounded-xl bg-background p-6 shadow-soft">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">{card.title}</p>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">{card.title}</h2>
               <div className="mt-4 space-y-2 text-text/78">
                 {card.body.map((line) => (
                   <p key={line}>
@@ -89,7 +107,7 @@ export default function ContactPage() {
             <div className="relative flex h-full min-h-[420px] flex-col justify-between rounded-lg border border-background/15 bg-primary/80 p-6 text-background">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">In Portland’s Old Port</p>
-                <h2 className="mt-4 font-heading text-[32px] leading-tight md:text-[40px]">In Portland’s Old Port</h2>
+                <h2 className="mt-4 font-heading text-[32px] leading-tight md:text-[40px]">Find Harbor &amp; Hearth in Portland’s Old Port</h2>
                 <p className="mt-4 max-w-md text-background/80">A short walk from the waterfront, tucked just off the busier cobblestone stretch.</p>
                 <p className="mt-4 max-w-md text-background/74">Street parking and nearby garages available. Rideshare drop-off recommended on busy weekend evenings.</p>
               </div>
@@ -100,7 +118,7 @@ export default function ContactPage() {
           </div>
           <div id="inquiry-form" className="rounded-xl bg-muted p-8 shadow-soft">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">Reservation &amp; Inquiry Form</p>
-            <h2 className="mt-4 font-heading text-[32px] leading-tight text-primary md:text-[40px]">Reservation &amp; Inquiry Form</h2>
+            <h2 className="mt-4 font-heading text-[32px] leading-tight text-primary md:text-[40px]">Reservation and inquiry form</h2>
             <form action="https://formsubmit.co/hello@harborandhearth.com" method="POST" className="mt-8 grid gap-5 md:grid-cols-2">
               <input type="hidden" name="_subject" value="Harbor & Hearth website inquiry" />
               <input type="hidden" name="_captcha" value="false" />

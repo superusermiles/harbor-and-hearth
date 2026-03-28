@@ -18,19 +18,22 @@ const bodyFont = Manrope({
 const siteUrl = 'https://harbor-and-hearth.vercel.app';
 const siteTitle = 'Harbor & Hearth';
 const siteDescription =
-  'Live-fire restaurant and oyster bar in Portland, Maine. Harbor & Hearth serves oysters, hearth-led seafood, cocktails, and private dining in the Old Port.';
+  'Harbor & Hearth is a live-fire restaurant and oyster bar in Portland, Maine, serving hearth-led seafood, cocktails, and intimate private dining in the Old Port.';
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
+  '@id': `${siteUrl}/#restaurant`,
   name: siteTitle,
   description: siteDescription,
   url: siteUrl,
   image: `${siteUrl}/og.svg`,
+  logo: `${siteUrl}/favicon.svg`,
   telephone: '+1-207-555-0148',
   email: 'hello@harborandhearth.com',
   servesCuisine: ['Seafood', 'Oyster Bar', 'Live-Fire Dining', 'Cocktails'],
   priceRange: '$$$',
+  acceptsReservations: 'True',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Wharf Lantern Lane',
@@ -38,6 +41,11 @@ const localBusinessSchema = {
     addressRegion: 'ME',
     postalCode: '04101',
     addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 43.6567,
+    longitude: -70.2549,
   },
   openingHoursSpecification: [
     {
@@ -59,22 +67,37 @@ const localBusinessSchema = {
       closes: '20:30',
     },
   ],
-  areaServed: ['Portland, Maine', 'Old Port, Portland, Maine', 'Casco Bay'],
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Portland, Maine',
+    },
+    {
+      '@type': 'Place',
+      name: 'Old Port, Portland, Maine',
+    },
+    {
+      '@type': 'Place',
+      name: 'Casco Bay',
+    },
+  ],
   sameAs: [siteUrl],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
-  description: siteDescription,
+  description:
+    'Book Harbor & Hearth, a live-fire restaurant in Portland, Maine with an oyster bar, seafood, cocktails, and intimate private dining in the Old Port.',
   keywords: [
     'live-fire restaurant Portland Maine',
+    'Portland Maine restaurant',
     'oyster bar Portland Maine',
     'seafood restaurant Old Port Portland',
     'private dining Portland Maine',
-    'Portland Maine date night restaurant',
-    'Casco Bay oysters Portland',
-    'restaurant in Old Port Portland Maine',
+    'date night restaurant Portland Maine',
+    'Old Port restaurant Portland Maine',
+    'Portland Maine seafood restaurant',
     'Harbor and Hearth',
   ],
   applicationName: siteTitle,
@@ -87,7 +110,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
     description:
-      'Discover Harbor & Hearth, a Portland, Maine live-fire restaurant and oyster bar in the Old Port with seafood, cocktails, and private dining.',
+      'Book Harbor & Hearth in Portland, Maine for oysters, live-fire seafood, cocktails, and intimate private dining in the Old Port.',
     siteName: siteTitle,
     locale: 'en_US',
     images: [
@@ -103,7 +126,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
     description:
-      'Portland, Maine live-fire restaurant and oyster bar with Casco Bay oysters, hearth-led seafood, cocktails, and private dining.',
+      'Portland, Maine live-fire restaurant and oyster bar with Casco Bay oysters, seafood, cocktails, and private dining.',
     images: ['/og.svg'],
   },
   icons: {

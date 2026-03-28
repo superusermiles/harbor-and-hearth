@@ -2,9 +2,27 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Seafood Restaurant Menu Portland Maine | Harbor & Hearth',
+  title: 'Seafood Restaurant Menu in Portland Maine | Harbor & Hearth',
   description:
-    'Explore the Harbor & Hearth menu in Portland, Maine, with oysters, raw bar selections, hearth-cooked seafood, desserts, and cocktails in the Old Port.',
+    'Explore the Harbor & Hearth seafood restaurant menu in Portland, Maine, with oysters, raw bar selections, hearth-cooked seafood, desserts, and cocktails in the Old Port.',
+  keywords: [
+    'seafood restaurant menu Portland Maine',
+    'oyster bar menu Portland Maine',
+    'Old Port restaurant menu',
+    'live-fire seafood Portland Maine',
+    'Harbor and Hearth menu',
+  ],
+  openGraph: {
+    title: 'Seafood Restaurant Menu in Portland Maine | Harbor & Hearth',
+    description:
+      'Explore the Harbor & Hearth menu in Portland, Maine with oysters, seafood, desserts, and cocktails in the Old Port.',
+    url: 'https://harbor-and-hearth.vercel.app/menu/',
+  },
+  twitter: {
+    title: 'Seafood Restaurant Menu in Portland Maine | Harbor & Hearth',
+    description:
+      'Explore the Harbor & Hearth menu in Portland, Maine with oysters, seafood, desserts, and cocktails in the Old Port.',
+  },
   alternates: { canonical: '/menu/' },
 };
 
@@ -64,7 +82,7 @@ const menuSections: Array<FoodSection | DrinkSection> = [
     note: 'The center of the room. The deepest part of the menu.',
     image: {
       src: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=1000&h=800&fit=crop',
-      alt: 'Hearth-cooked seafood served at Harbor & Hearth in Portland, Maine',
+      alt: 'Hearth-cooked seafood served at Harbor & Hearth restaurant in Portland, Maine',
     },
     items: [
       ['Charred halibut', 'Brown butter, grilled fennel, sea herbs', '38'],
@@ -87,7 +105,7 @@ const menuSections: Array<FoodSection | DrinkSection> = [
     note: 'Clean, coastal, and built for the table.',
     image: {
       src: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1000&h=800&fit=crop',
-      alt: 'Cocktail served at Harbor & Hearth restaurant in Portland, Maine',
+      alt: 'Cocktail served at Harbor & Hearth oyster bar in Portland, Maine',
     },
     drinks: {
       cocktails: [
@@ -116,7 +134,7 @@ export default function MenuPage() {
             <p className="mt-6 max-w-2xl text-text/78">Our offerings shift with catch, weather, and what’s coming off the hearth strongest that night. Sample items below reflect the shape of service, not a fixed daily list.</p>
           </div>
           <div className="overflow-hidden rounded-xl shadow-medium lg:translate-y-10">
-            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&h=800&fit=crop" alt="Seafood menu plating at Harbor & Hearth in Portland, Maine" className="h-full min-h-[360px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&h=800&fit=crop" alt="Seafood menu plating at Harbor & Hearth restaurant in Portland, Maine" className="h-full min-h-[360px] w-full object-cover" />
           </div>
         </div>
 

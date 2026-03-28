@@ -2,9 +2,27 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Private Dining Portland Maine | Harbor & Hearth',
+  title: 'Private Dining in Portland Maine | Harbor & Hearth',
   description:
     'Book private dining at Harbor & Hearth in Portland, Maine, for intimate dinners, celebrations, and client gatherings in the Old Port.',
+  keywords: [
+    'private dining Portland Maine',
+    'private event restaurant Portland Maine',
+    'Old Port private dining',
+    'group dining Portland Maine',
+    'Harbor and Hearth private dining',
+  ],
+  openGraph: {
+    title: 'Private Dining in Portland Maine | Harbor & Hearth',
+    description:
+      'Book Harbor & Hearth in Portland, Maine for intimate private dining, celebrations, and client dinners in the Old Port.',
+    url: 'https://harbor-and-hearth.vercel.app/private-dining/',
+  },
+  twitter: {
+    title: 'Private Dining in Portland Maine | Harbor & Hearth',
+    description:
+      'Book Harbor & Hearth in Portland, Maine for intimate private dining, celebrations, and client dinners in the Old Port.',
+  },
   alternates: { canonical: '/private-dining/' },
 };
 
@@ -26,7 +44,7 @@ const eventTypes = [
 const stripImages = [
   {
     src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&h=800&fit=crop',
-    alt: 'Private dining table at Harbor & Hearth in Portland, Maine',
+    alt: 'Private dining table at Harbor & Hearth restaurant in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&h=800&fit=crop',
@@ -73,7 +91,7 @@ export default function PrivateDiningPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">Sample experience</p>
-            <h2 className="mt-4 font-heading text-[32px] leading-tight text-primary md:text-[40px]">What we can arrange</h2>
+            <h2 className="mt-4 font-heading text-[32px] leading-tight text-primary md:text-[40px]">What private dining includes</h2>
             <p className="mt-5 text-text/78">Each event is tailored to the group, but private dining typically includes a seasonal shared menu, raw bar add-ons, beverage pairings, and pacing designed around conversation.</p>
             <ul className="mt-6 space-y-3 text-text/78">
               <li>Family-style or coursed dinner formats</li>
@@ -93,7 +111,7 @@ export default function PrivateDiningPage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-xl shadow-medium">
-            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=900&fit=crop" alt="Chef preparing private dining service at Harbor & Hearth in Portland, Maine" className="h-full min-h-[420px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=900&fit=crop" alt="Chef preparing private dining service at Harbor & Hearth restaurant in Portland, Maine" className="h-full min-h-[420px] w-full object-cover" />
           </div>
         </div>
       </section>
