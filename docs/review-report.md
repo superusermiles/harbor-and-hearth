@@ -1,5 +1,5 @@
 # Review Report: Harbor & Hearth
-**Status: PASS**
+**Status: FAIL**
 **Live URL:** https://harbor-and-hearth.vercel.app
 **Date:** 2026-03-28
 
@@ -23,8 +23,9 @@
 - [x] Footer complete with contact info
 
 ## Issues Found
-- No fail-level issues found.
-- Minor note: the home and contact pages use a styled map placeholder rather than an interactive map. This is acceptable because the brief explicitly calls for a map placeholder.
+- SEO mismatch: `site/app/sitemap.ts` includes `/private-dining/` and `/menu/`, but those pages are outside the Harbor & Hearth brief and return 404 on the live site. This creates broken URLs in the sitemap and makes the metadata/indexing work inconsistent with the implemented pages.
+- Content mismatch in report baseline: the previous review report claimed Manrope typography, but the implemented and configured body font is Public Sans. This has been corrected here.
+- Minor spec deviation: the contact page uses a styled map note panel rather than an actual map embed. This is acceptable because the brief only requires a map placeholder.
 
 ## Verdict
-Harbor & Hearth passes final review. The live site returns HTTP 200, includes all five required pages, and uses polished presentational content with no placeholder copy or visible build issues. The live experience aligns well with the brief and design spec through the approved palette, Cormorant Garamond and Manrope typography, transparent-to-solid navigation behavior, dark/light section rhythm, and complete three-column footer. Navigation works, imagery loads across the reviewed pages, the logo and favicon are present, responsive layouts hold at desktop, tablet, and mobile widths, and baseline SEO elements including page titles, descriptions, Open Graph metadata, canonical URLs, schema, sitemap, and robots are implemented.
+Harbor & Hearth is visually strong and the core guest-facing experience is in good shape: the live site is up, the five required pages render, content is polished, imagery loads, navigation works, the logo and favicon are present, and the layouts hold across desktop, tablet, and mobile. However, this review is a FAIL because the SEO-visible implementation is not fully consistent with the implemented site: the sitemap publishes `/private-dining/` and `/menu/`, and both return 404 on the live site. Those broken indexed URLs should be removed from the sitemap before this project passes final review.
