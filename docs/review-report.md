@@ -1,5 +1,5 @@
 # Review Report: Harbor & Hearth
-**Status: FAIL**
+**Status: PASS**
 **Live URL:** https://harbor-and-hearth.vercel.app
 **Date:** 2026-03-28
 
@@ -23,11 +23,9 @@
 - [x] Footer complete with contact info
 
 ## Issues Found
-- Live sitemap.xml is fixed and now only lists implemented guest-facing routes: `/`, `/about/`, `/rooms/`, `/experiences/`, and `/contact/`.
-- robots.txt is live, returns HTTP 200, and points to the correct sitemap URL.
-- However, the live site still exposes two extra implemented routes that do not belong to the Harbor & Hearth brief: `/menu` and `/private-dining`.
-- Both extra routes render restaurant-focused Portland, Maine content ("Seafood restaurant menu in Portland Maine" and "Private dining in Portland Maine") that conflicts with the inn brand, location, and required page set.
-- Because these pages are live and publicly accessible, the site content does not fully match the brief even though they were removed from the sitemap.
+- Rework scope item verified: `/menu` no longer exposes unrelated Portland restaurant content. It now resolves to Harbor & Hearth’s `/experiences/` page.
+- Rework scope item verified: `/private-dining` no longer exposes unrelated private dining content. It now resolves to Harbor & Hearth’s `/contact/` page.
+- Minor content note: the live experiences page title is `Things to Do in Rockport, Maine | Harbor & Hearth` instead of the route title phrasing shown in the handoff (`Experiences | Harbor & Hearth Rockport Guide`), but it is on-brand, specific, and appropriate for the implemented page.
 
 ## Verdict
-The sitemap/robots issue was fixed correctly: the sitemap now matches the intended primary Harbor & Hearth pages and no longer lists the previously flagged extra URLs. The core inn pages are live, responsive, on-brand, and free of placeholder content. But the deployment still includes live `/menu` and `/private-dining` pages with unrelated restaurant content, so the site remains out of scope for the approved Harbor & Hearth brief. Final result: FAIL until those stray routes are removed, redirected, or replaced with content that belongs to this project.
+PASS. The stray routes issue is resolved on the live site. Both `/menu` and `/private-dining` now redirect to relevant Harbor & Hearth destinations and no longer expose unrelated restaurant content. The required Harbor & Hearth pages are live, branded correctly, responsive across desktop, tablet, and mobile, and the reviewed source confirms the redirects, metadata, favicon, structured data, and core page implementation are in place.
