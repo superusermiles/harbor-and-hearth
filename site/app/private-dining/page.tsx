@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Private Dining | Harbor & Hearth',
+  title: 'Private Dining Portland Maine | Harbor & Hearth',
   description:
-    'Host intimate dinners and small gatherings at Harbor & Hearth in Portland’s Old Port. Warm service, tailored menus, and a room made for memorable evenings.',
+    'Book private dining at Harbor & Hearth in Portland, Maine, for intimate dinners, celebrations, and client gatherings in the Old Port.',
   alternates: { canonical: '/private-dining/' },
 };
 
@@ -26,15 +26,15 @@ const eventTypes = [
 const stripImages = [
   {
     src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&h=800&fit=crop',
-    alt: 'Set table ready for a private dinner',
+    alt: 'Private dining table at Harbor & Hearth in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&h=800&fit=crop',
-    alt: 'Warm restaurant room with candlelit tables',
+    alt: 'Candlelit private event room at Harbor & Hearth in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=1000&h=800&fit=crop',
-    alt: 'Close-up of place settings and dinner details',
+    alt: 'Private dining place settings at Harbor & Hearth restaurant in Portland, Maine',
   },
 ];
 
@@ -42,11 +42,11 @@ export default function PrivateDiningPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-primary px-5 pt-32 pb-18 text-background md:px-8 lg:px-10">
-        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&h=900&fit=crop" alt="Elegant dinner gathering around a long table" className="absolute inset-0 h-full w-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&h=900&fit=crop" alt="Private dining dinner at Harbor & Hearth in Portland, Maine" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-primary/72" />
         <div className="relative mx-auto max-w-4xl">
           <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-secondary">PRIVATE DINING</p>
-          <h1 className="mt-6 max-w-3xl font-heading text-[44px] leading-none md:text-[64px]">Intimate dinners with warmth, polish, and a little glow</h1>
+          <h1 className="mt-6 max-w-3xl font-heading text-[44px] leading-none md:text-[64px]">Private dining in Portland, Maine for intimate gatherings</h1>
           <p className="mt-6 max-w-2xl text-background/84">Harbor &amp; Hearth is designed for gatherings that feel personal from the first welcome to the last plate cleared. We host small groups with flexible formats, tailored menus, and a room that already knows how to hold a memorable night.</p>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function PrivateDiningPage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-xl shadow-medium">
-            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=900&fit=crop" alt="Chef plating food in a warm kitchen" className="h-full min-h-[420px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=900&fit=crop" alt="Chef preparing private dining service at Harbor & Hearth in Portland, Maine" className="h-full min-h-[420px] w-full object-cover" />
           </div>
         </div>
       </section>

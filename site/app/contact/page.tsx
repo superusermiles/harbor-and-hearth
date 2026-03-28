@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Harbor & Hearth | Hours, Reservations, and Visit Info',
+  title: 'Contact Harbor & Hearth | Book Dinner in Portland Maine',
   description:
-    'Find Harbor & Hearth in Portland’s Old Port. View hours, contact details, reservation info, and answers to common questions before your visit.',
+    'Contact Harbor & Hearth in Portland, Maine, for reservations, private dining inquiries, hours, directions, and restaurant visit details in the Old Port.',
   alternates: { canonical: '/contact/' },
 };
 
@@ -55,7 +55,7 @@ export default function ContactPage() {
       <section className="bg-background px-5 pt-32 pb-16 md:px-8 md:pb-20 lg:px-10">
         <div className="mx-auto max-w-4xl">
           <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-secondary">CONTACT</p>
-          <h1 className="mt-6 font-heading text-[44px] leading-none text-primary md:text-[64px]">Come by, call, or plan ahead</h1>
+          <h1 className="mt-6 font-heading text-[44px] leading-none text-primary md:text-[64px]">Contact Harbor &amp; Hearth in Portland, Maine</h1>
           <p className="mt-6 max-w-2xl text-text/78">We keep things simple: clear hours, a warm welcome, and direct answers if you need them.</p>
           <div className="mt-8 h-px w-24 bg-secondary" />
         </div>
@@ -94,7 +94,7 @@ export default function ContactPage() {
                 <p className="mt-4 max-w-md text-background/74">Street parking and nearby garages available. Rideshare drop-off recommended on busy weekend evenings.</p>
               </div>
               <div className="ml-auto mt-8 w-full max-w-sm overflow-hidden rounded-lg border border-background/15 shadow-hard">
-                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1000&h=700&fit=crop" alt="City street with storefronts and evening light" className="h-56 w-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1000&h=700&fit=crop" alt="Old Port Portland Maine street near Harbor & Hearth restaurant" className="h-56 w-full object-cover" />
               </div>
             </div>
           </div>

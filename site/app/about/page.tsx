@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About Harbor & Hearth | Fire, Tide, and Maine Craft',
+  title: 'About Harbor & Hearth | Portland Maine Restaurant',
   description:
-    'Meet the founders of Harbor & Hearth and learn how shipyard grit, oyster farming, and Maine sourcing shape the restaurant’s quiet, coastal point of view.',
+    'Learn about Harbor & Hearth, the Portland, Maine restaurant shaped by live-fire cooking, Casco Bay oysters, and a refined Old Port dining experience.',
   alternates: { canonical: '/about/' },
 };
 
@@ -14,33 +14,33 @@ const founders = [
     role: 'Co-founder & Chef',
     bio: 'Elias brings a welder’s discipline to the hearth — clean heat, strong technique, and a refusal to overwork good ingredients. His cooking favors smoke, texture, and clarity.',
     image: 'https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=900&h=1100&fit=crop',
-    alt: 'Chef portrait in a professional kitchen',
+    alt: 'Chef portrait for Harbor & Hearth restaurant in Portland, Maine',
   },
   {
     name: 'Nora Vale',
     role: 'Co-founder & Oyster Director',
     bio: 'Nora has spent more than a decade around Maine shellfish. She curates the raw bar, shapes producer relationships, and keeps the restaurant anchored to the water that defines it.',
     image: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=900&h=1100&fit=crop',
-    alt: 'Hands holding shellfish over a work surface',
+    alt: 'Shellfish sourcing detail for Harbor & Hearth in Portland, Maine',
   },
 ];
 
 const gallery = [
   {
     src: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&h=700&fit=crop',
-    alt: 'Restaurant interior with dark seating and ambient light',
+    alt: 'Dining room interior at Harbor & Hearth restaurant in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&h=700&fit=crop',
-    alt: 'Wine glasses and bottle on a softly lit table',
+    alt: 'Wine service at Harbor & Hearth restaurant in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&h=700&fit=crop',
-    alt: 'Detailed plated meal photographed from above',
+    alt: 'Plated seafood dish at Harbor & Hearth in Portland, Maine',
   },
   {
     src: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&h=700&fit=crop',
-    alt: 'Tabletop with folded linen, cutlery, and glassware',
+    alt: 'Table setting details at Harbor & Hearth in Portland, Maine',
   },
 ];
 
@@ -48,11 +48,11 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-primary px-5 pt-32 pb-18 text-background md:px-8 md:pt-36 lg:px-10">
-        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=900&fit=crop" alt="Refined restaurant table setting in warm light" className="absolute inset-0 h-full w-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=900&fit=crop" alt="Harbor & Hearth restaurant table setting in Portland, Maine" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-primary/72" />
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-secondary">ABOUT HARBOR &amp; HEARTH</p>
-          <h1 className="mt-6 font-heading text-[44px] leading-none md:text-[64px]">A room shaped by heat, tide, and restraint</h1>
+          <h1 className="mt-6 font-heading text-[44px] leading-none md:text-[64px]">About Harbor &amp; Hearth, a Portland Maine restaurant</h1>
           <p className="mx-auto mt-6 max-w-3xl text-background/84">Harbor &amp; Hearth draws its point of view from two Maine lives: one spent around sparks and steel, the other in cold working water. The restaurant brings those worlds together in a dining room built on focus, hospitality, and a strong sense of place.</p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-xl shadow-medium">
-            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1100&h=1300&fit=crop" alt="Kitchen workspace with chef preparing a dish" className="h-full min-h-[460px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1100&h=1300&fit=crop" alt="Kitchen preparation at Harbor & Hearth restaurant in Portland, Maine" className="h-full min-h-[460px] w-full object-cover" />
           </div>
         </div>
       </section>
@@ -108,10 +108,10 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             <div className="overflow-hidden rounded-xl shadow-soft">
-              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1000&h=800&fit=crop" alt="Fresh shellfish and seafood arranged on ice" className="h-72 w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1000&h=800&fit=crop" alt="Fresh shellfish for Harbor & Hearth raw bar in Portland, Maine" className="h-72 w-full object-cover" />
             </div>
             <div className="overflow-hidden rounded-xl shadow-soft md:translate-y-10">
-              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&h=800&fit=crop" alt="Seasonal vegetables prepared for service" className="h-72 w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&h=800&fit=crop" alt="Seasonal produce used at Harbor & Hearth restaurant in Portland, Maine" className="h-72 w-full object-cover" />
             </div>
           </div>
         </div>

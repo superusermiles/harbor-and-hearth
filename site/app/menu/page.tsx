@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Menu | Harbor & Hearth Portland, Maine',
+  title: 'Seafood Restaurant Menu Portland Maine | Harbor & Hearth',
   description:
-    'Explore Harbor & Hearth’s seasonal raw bar, hearth-cooked plates, desserts, and drinks — a concise menu shaped by fire, tide, and the Maine season.',
+    'Explore the Harbor & Hearth menu in Portland, Maine, with oysters, raw bar selections, hearth-cooked seafood, desserts, and cocktails in the Old Port.',
   alternates: { canonical: '/menu/' },
 };
 
@@ -40,7 +40,7 @@ const menuSections: Array<FoodSection | DrinkSection> = [
     note: 'Cold, bright, and close to the tide.',
     image: {
       src: 'https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=1000&h=800&fit=crop',
-      alt: 'Oysters and shellfish served on crushed ice',
+      alt: 'Oysters on ice from the Harbor & Hearth raw bar in Portland, Maine',
     },
     items: [
       ['Casco Bay oysters', 'Mignonette, lemon, horseradish', '24 / half dozen'],
@@ -64,7 +64,7 @@ const menuSections: Array<FoodSection | DrinkSection> = [
     note: 'The center of the room. The deepest part of the menu.',
     image: {
       src: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=1000&h=800&fit=crop',
-      alt: 'Main course with grilled fish and charred vegetables',
+      alt: 'Hearth-cooked seafood served at Harbor & Hearth in Portland, Maine',
     },
     items: [
       ['Charred halibut', 'Brown butter, grilled fennel, sea herbs', '38'],
@@ -87,7 +87,7 @@ const menuSections: Array<FoodSection | DrinkSection> = [
     note: 'Clean, coastal, and built for the table.',
     image: {
       src: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1000&h=800&fit=crop',
-      alt: 'Cocktail with citrus garnish on a moody bar top',
+      alt: 'Cocktail served at Harbor & Hearth restaurant in Portland, Maine',
     },
     drinks: {
       cocktails: [
@@ -112,11 +112,11 @@ export default function MenuPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-secondary">SEASONAL MENU</p>
-            <h1 className="mt-6 font-heading text-[44px] leading-none text-primary md:text-[64px]">A concise menu led by fire and the water</h1>
+            <h1 className="mt-6 font-heading text-[44px] leading-none text-primary md:text-[64px]">Seafood restaurant menu in Portland, Maine</h1>
             <p className="mt-6 max-w-2xl text-text/78">Our offerings shift with catch, weather, and what’s coming off the hearth strongest that night. Sample items below reflect the shape of service, not a fixed daily list.</p>
           </div>
           <div className="overflow-hidden rounded-xl shadow-medium lg:translate-y-10">
-            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&h=800&fit=crop" alt="Carefully plated seafood dish on a dark table" className="h-full min-h-[360px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&h=800&fit=crop" alt="Seafood menu plating at Harbor & Hearth in Portland, Maine" className="h-full min-h-[360px] w-full object-cover" />
           </div>
         </div>
 

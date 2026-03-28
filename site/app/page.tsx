@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Harbor & Hearth | Live-Fire Restaurant & Oyster Bar in Portland, Maine',
+  title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
   description:
-    'Harbor & Hearth is a boutique live-fire restaurant and oyster bar in Portland’s Old Port, serving Maine ingredients with restraint, smoke, and coastal polish.',
+    'Visit Harbor & Hearth, a live-fire restaurant and oyster bar in Portland, Maine, for Casco Bay oysters, hearth-led seafood, cocktails, and intimate dining in the Old Port.',
   alternates: { canonical: '/' },
 };
 
@@ -13,19 +13,19 @@ const experiences = [
     title: 'Live-Fire Cooking',
     body: 'Seafood, vegetables, and cuts from nearby farms meet open flame, smoke, and a steady hand. The result is depth without heaviness.',
     image: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=900&h=700&fit=crop',
-    alt: 'Chef working over open flame in a restaurant kitchen',
+    alt: 'Live-fire cooking at Harbor & Hearth restaurant in Portland, Maine',
   },
   {
     title: 'Oysters & Raw Bar',
     body: 'A rotating selection from Casco Bay and beyond, served cold, bright, and simply dressed so the water still speaks.',
     image: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=900&h=700&fit=crop',
-    alt: 'Fresh oysters served on ice with lemon',
+    alt: 'Fresh oysters on ice at Harbor & Hearth oyster bar in Portland, Maine',
   },
   {
     title: 'Seasonal Cocktails',
     body: 'Bracing martinis, citrus-cut highballs, and spirit-forward pours built to sit naturally beside shellfish and char.',
     image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900&h=700&fit=crop',
-    alt: 'Amber cocktail in a stemmed glass on a dim bar',
+    alt: 'Seasonal cocktail served at Harbor & Hearth in Portland, Maine',
   },
 ];
 
@@ -52,7 +52,7 @@ export default function HomePage() {
       <section className="relative flex min-h-screen items-end overflow-hidden bg-primary pt-28 text-background">
         <img
           src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=1100&fit=crop"
-          alt="Intimate restaurant dining room with warm light and seated guests"
+          alt="Harbor & Hearth live-fire restaurant dining room in Portland, Maine"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-primary/72" />
@@ -62,7 +62,7 @@ export default function HomePage() {
               PORTLAND, MAINE · LIVE-FIRE RESTAURANT &amp; OYSTER BAR
             </p>
             <h1 className="mt-6 max-w-xl font-heading text-[44px] leading-none font-bold md:text-[64px]">
-              Cooked by flame. Rooted in the coast.
+              Live-fire restaurant and oyster bar in Portland, Maine
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-8 text-background/84 md:text-lg">
               Harbor &amp; Hearth is a 38-seat neighborhood restaurant in Portland’s Old Port, where wood smoke, cold Atlantic shellfish, and quiet craft meet at the table. Come for oysters, fire-kissed plates, and a room that feels intimate from the first pour to the last ember.
@@ -121,7 +121,7 @@ export default function HomePage() {
           </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
             <article className="overflow-hidden rounded-xl bg-background shadow-soft">
-              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&h=900&fit=crop" alt="Refined seafood plate with char and sauce detail" className="h-80 w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&h=900&fit=crop" alt="Hearth-led seafood plate at Harbor & Hearth in Portland, Maine" className="h-80 w-full object-cover" />
               <div className="grid gap-4 p-6 md:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">Raw bar feature</p>
@@ -139,7 +139,7 @@ export default function HomePage() {
             </article>
             <div className="grid gap-6">
               <article className="overflow-hidden rounded-xl bg-background shadow-soft">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&h=900&fit=crop" alt="Fire-roasted vegetable dish plated on stoneware" className="h-60 w-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&h=900&fit=crop" alt="Fire-roasted vegetable dish at Harbor & Hearth restaurant in Portland, Maine" className="h-60 w-full object-cover" />
                 <div className="p-6">
                   <h3 className="font-heading text-[28px] text-primary">Ember carrots</h3>
                   <p className="mt-2 text-text/74">Labneh, dukkah, brassica ash</p>
@@ -174,7 +174,7 @@ export default function HomePage() {
       <section className="bg-background px-5 py-16 md:px-8 md:py-24 lg:px-10">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-xl shadow-medium">
-            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=1400&fit=crop" alt="Chef plating food in a warm kitchen" className="h-full min-h-[420px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=1400&fit=crop" alt="Chef plating a seafood course at Harbor & Hearth in Portland, Maine" className="h-full min-h-[420px] w-full object-cover" />
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">OUR STORY</p>
@@ -200,7 +200,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="overflow-hidden rounded-xl shadow-hard">
-            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&h=900&fit=crop" alt="Friends gathered around a candlelit dinner table" className="h-full min-h-[360px] w-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&h=900&fit=crop" alt="Private dining gathering at Harbor & Hearth in Portland, Maine" className="h-full min-h-[360px] w-full object-cover" />
           </div>
         </div>
       </section>
@@ -258,7 +258,7 @@ export default function HomePage() {
                 <p className="mt-3 max-w-sm text-background/78">Find us just off the busier cobblestone stretch, close enough to the harbor for a cold walk in and a warm room waiting.</p>
               </div>
               <div className="ml-auto mt-8 w-full max-w-sm overflow-hidden rounded-lg border border-background/15 shadow-hard">
-                <img src="https://images.unsplash.com/photo-1523538290088-51e3e7d2a8d8?w=1200&h=900&fit=crop" alt="Historic city street with storefronts at dusk" className="h-56 w-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1523538290088-51e3e7d2a8d8?w=1200&h=900&fit=crop" alt="Old Port Portland Maine streets near Harbor & Hearth restaurant" className="h-56 w-full object-cover" />
               </div>
             </div>
           </div>

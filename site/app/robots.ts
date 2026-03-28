@@ -1,11 +1,16 @@
 export const dynamic = 'force-static';
 
-export default function robots() {
+import type { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
     sitemap: 'https://harbor-and-hearth.vercel.app/sitemap.xml',
+    host: 'https://harbor-and-hearth.vercel.app',
   };
 }
