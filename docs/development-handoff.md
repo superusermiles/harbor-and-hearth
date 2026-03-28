@@ -8,11 +8,11 @@
 - Vercel deployment
 
 ### Google Fonts
-Use Next.js font loading or standard imports.
+Use Next.js font loading.
 
 #### Preferred Next.js setup
 ```ts
-import { Cormorant_Garamond, Manrope } from 'next/font/google'
+import { Cormorant_Garamond, Public_Sans } from 'next/font/google'
 
 export const headingFont = Cormorant_Garamond({
   subsets: ['latin'],
@@ -20,7 +20,7 @@ export const headingFont = Cormorant_Garamond({
   variable: '--font-heading'
 })
 
-export const bodyFont = Manrope({
+export const bodyFont = Public_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-body'
@@ -29,34 +29,34 @@ export const bodyFont = Manrope({
 
 #### CSS import fallback
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap');
 ```
 
-### Tailwind Tokens
+### Tailwind Config Tokens
 ```ts
 colors: {
-  primary: '#17313A',
-  secondary: '#B88A52',
-  accent: '#D96F3D',
-  background: '#F6F1E8',
-  text: '#142126',
-  muted: '#D8CEC0',
+  primary: '#1F3A4A',
+  secondary: '#D8C3A5',
+  accent: '#C96F4A',
+  background: '#F7F3EC',
+  text: '#1B1B1B',
+  muted: '#6E7A80',
 },
 fontFamily: {
   heading: ['var(--font-heading)', 'Cormorant Garamond', 'serif'],
-  body: ['var(--font-body)', 'Manrope', 'sans-serif'],
+  body: ['var(--font-body)', 'Public Sans', 'sans-serif'],
 },
 borderRadius: {
-  sm: '6px',
-  md: '12px',
-  lg: '20px',
-  xl: '32px',
+  sm: '4px',
+  md: '10px',
+  lg: '18px',
+  xl: '28px',
   pill: '999px',
 },
 boxShadow: {
-  soft: '0 8px 30px rgba(20, 33, 38, 0.08)',
-  medium: '0 18px 50px rgba(20, 33, 38, 0.14)',
-  hard: '0 24px 70px rgba(10, 18, 22, 0.24)',
+  soft: '0 8px 24px rgba(31, 58, 74, 0.08)',
+  medium: '0 18px 40px rgba(31, 58, 74, 0.14)',
+  hard: '0 26px 70px rgba(19, 27, 31, 0.18)',
 },
 maxWidth: {
   content: '72rem',
@@ -65,33 +65,32 @@ maxWidth: {
 ```
 
 ### Additional npm Packages
-- `clsx` — utility class composition
-- `lucide-react` — lightweight icons
-- `framer-motion` — subtle reveal and drawer motion
-- `tailwind-merge` — clean class merging if component variants are used
+- `clsx`
+- `lucide-react`
+- `framer-motion`
+- `tailwind-merge`
 
 ## Component Breakdown
 
 ### 1. `SiteHeader`
-**Purpose:** Global navigation with transparent-over-hero state and solid scrolled state.
+**Purpose:** Sticky global header with centered wordmark and split nav.
 
 **Props:**
-- `transparent?: boolean`
 - `currentPath?: string`
+- `transparent?: boolean`
 
 **Layout:**
-- Left logo
-- Center/right nav links on desktop
-- Reservation button on desktop
-- Hamburger toggle on mobile
-- Sticky top positioning
+- Left links: About, Rooms
+- Center: logo wordmark
+- Right links: Experiences, Contact, primary inquiry CTA
+- Transparent over hero, solid after scroll
 
 **Responsive:**
-- Desktop nav visible above 900px
-- Mobile drawer below 900px
+- Drawer below 1024px
+- CTA remains visible in compact form
 
 ### 2. `MobileNavDrawer`
-**Purpose:** Slide-in nav panel for small screens.
+**Purpose:** Slide-in mobile navigation.
 
 **Props:**
 - `open: boolean`
@@ -99,16 +98,16 @@ maxWidth: {
 - `links: { label: string; href: string }[]`
 
 **Layout:**
-- Right-side panel
+- Right-side sheet
 - Logo at top
-- Stacked links
-- Reservation CTA at bottom
+- Stacked nav links
+- Inquiry button at bottom
 
 **Responsive:**
-- Hidden above 900px
+- Hidden on desktop
 
 ### 3. `HeroSection`
-**Purpose:** Atmospheric page-intro block for Home and Private Dining, lighter variant for interior pages.
+**Purpose:** Reusable image-led hero for Home and compact page intros.
 
 **Props:**
 - `image: string`
@@ -118,786 +117,582 @@ maxWidth: {
 - `body: string`
 - `primaryCta?: { label: string; href: string }`
 - `secondaryCta?: { label: string; href: string }`
-- `height?: 'full' | 'half' | 'compact'`
-- `overlay?: boolean`
+- `height?: 'full' | 'compact'`
 - `align?: 'left' | 'center'`
 
 **Layout:**
-- Full-bleed background image
-- Dark overlay for image heroes
-- Left-aligned content on Home and Private Dining
-- Centered content on About intro if preferred
+- Full-bleed image
+- Soft blue overlay
+- Editorial content block over image
 
 **Responsive:**
-- Stacked CTAs on mobile
-- Reduced h1 size to spec on mobile
+- Stacks early
+- CTAs become full-width on mobile
 
-### 4. `IntroBand`
-**Purpose:** Slim philosophy statement section under Home hero.
+### 4. `StatStorySection`
+**Purpose:** House story plus three key stats.
 
 **Props:**
-- `eyebrow?: string`
-- `quote: string`
-- `note: string`
+- `title: string`
+- `body: string[]`
+- `stats: { label: string; value: string; note: string }[]`
+- `image: string`
+- `alt: string`
 
 **Layout:**
-- Centered text with brass divider
+- Two-column layout with text and stat stack
 
 **Responsive:**
-- Same structure, tighter padding
+- Story first, stats below
 
-### 5. `ExperienceCardGrid`
-**Purpose:** Display signature pillars: live-fire cooking, oysters, cocktails.
+### 5. `RoomPreviewGrid`
+**Purpose:** Featured room cards on home page.
 
 **Props:**
-- `items: { title: string; body: string; image: string; alt: string }[]`
+- `rooms: { name: string; summary: string; meta: string; image: string; alt: string }[]`
 
 **Layout:**
-- Three cards desktop
+- Three-card grid
 - Image top, copy bottom
 
 **Responsive:**
-- Horizontal swipe cards on mobile with snap behavior
+- One column on mobile
 
-### 6. `FeaturedMenuHighlights`
-**Purpose:** Editorial block for standout dishes and seasonal highlights.
-
-**Props:**
-- `featured: { title: string; description: string; price: string; image: string; alt: string }[]`
-- `notes: { title: string; items: string[] }[]`
-
-**Layout:**
-- Asymmetric split with one large visual feature and adjacent text-led blocks
-
-**Responsive:**
-- Vertical stack below 960px
-
-### 7. `StorySplitSection`
-**Purpose:** About preview on Home and founding story on About.
+### 6. `BreakfastAmenitiesSplit`
+**Purpose:** Breakfast image and house amenities summary.
 
 **Props:**
 - `image: string`
 - `alt: string`
-- `eyebrow?: string`
 - `title: string`
 - `body: string[]`
-- `cta?: { label: string; href: string }`
+- `amenities: string[]`
 
 **Layout:**
-- Two-column split
-- Image can sit left or right via optional modifier class
+- 6/6 split with image and amenity checklist
 
 **Responsive:**
-- Image first, text second on mobile
+- Image above copy on mobile
 
-### 8. `FounderProfiles`
-**Purpose:** Two-profile section for chef founder and oyster founder.
+### 7. `ExperienceStrip`
+**Purpose:** Seasonal/local highlights.
 
 **Props:**
-- `profiles: { name: string; role: string; bio: string; image: string; alt: string }[]`
+- `items: { title: string; body: string }[]`
+- `image: string`
+- `alt: string`
 
 **Layout:**
-- Two balanced profile cards
+- Three text cards plus supporting image
 
 **Responsive:**
-- Stack cards with full-width images
+- Stack cards vertically
 
-### 9. `SourcingSection`
-**Purpose:** Explain local partners and ingredient philosophy.
-
-**Props:**
-- `title: string`
-- `body: string[]`
-- `images: { src: string; alt: string }[]`
-
-**Layout:**
-- Copy column plus two-image grid
-
-**Responsive:**
-- Copy top, images below on mobile
-
-### 10. `QuoteBand`
-**Purpose:** Full-width dark quote block.
+### 8. `QuoteBand`
+**Purpose:** Guest quote section.
 
 **Props:**
 - `quote: string`
-- `attribution?: string`
+- `subquotes?: { quote: string; source: string }[]`
 
 **Layout:**
-- Centered oversized quote text with emblem watermark
+- Full-width dark band with one hero quote and optional small quotes
 
-**Responsive:**
-- Reduce scale but keep drama
-
-### 11. `GalleryStrip`
-**Purpose:** Multi-image horizontal gallery for About and Private Dining.
-
-**Props:**
-- `images: { src: string; alt: string }[]`
-
-**Layout:**
-- Four-up or three-up strip with varied image heights via object-fit crop
-
-**Responsive:**
-- Horizontal scroll / snap on mobile
-
-### 12. `MenuCategorySection`
-**Purpose:** Reusable section for menu categories.
-
-**Props:**
-- `title: string`
-- `note?: string`
-- `items: { name: string; description: string; price: string }[]`
-- `image?: { src: string; alt: string }`
-
-**Layout:**
-- Two-column desktop: item list + optional image/supporting note
-
-**Responsive:**
-- Single column on mobile
-
-### 13. `ReservationBanner`
-**Purpose:** CTA band used on Menu and potentially Home.
+### 9. `CtaPanel`
+**Purpose:** Reusable inquiry CTA panel.
 
 **Props:**
 - `title: string`
 - `body: string`
 - `primaryCta: { label: string; href: string }`
 - `secondaryCta?: { label: string; href: string }`
-- `theme?: 'accent' | 'dark'`
+- `theme?: 'oat' | 'dark'`
 
 **Layout:**
-- Full-width centered text with action buttons
+- Centered copy and actions
 
 **Responsive:**
-- Stack buttons on small screens
+- Buttons stack on mobile
 
-### 14. `PrivateDiningCards`
-**Purpose:** Event type / capacity cards.
+### 10. `TimelineSection`
+**Purpose:** House history timeline on About page.
 
 **Props:**
-- `items: { title: string; body: string; meta: string }[]`
+- `items: { year: string; title: string; body: string }[]`
+- `image: string`
+- `alt: string`
 
 **Layout:**
-- Three-column card layout
+- Vertical timeline beside image
 
 **Responsive:**
-- Stack below 960px
+- Full-width timeline stack
 
-### 15. `InfoCardGrid`
-**Purpose:** Contact info cards.
+### 11. `PhilosophyBand`
+**Purpose:** Dark editorial section explaining what makes the stay different.
+
+**Props:**
+- `quote: string`
+- `body: string`
+
+### 12. `LifestyleCollage`
+**Purpose:** Hosts/lifestyle visual section.
+
+**Props:**
+- `title: string`
+- `body: string[]`
+- `images: { src: string; alt: string }[]`
+
+**Layout:**
+- Copy with two-image collage
+
+**Responsive:**
+- Stack images beneath copy
+
+### 13. `PartnerGrid`
+**Purpose:** Local partnerships and recommendations.
+
+**Props:**
+- `title: string`
+- `body: string[]`
+- `items: { name: string; note: string }[]`
+- `images?: { src: string; alt: string }[]`
+
+### 14. `RoomCardGrid`
+**Purpose:** Full rooms page grid.
+
+**Props:**
+- `rooms: { name: string; occupancy: string; bed: string; summary: string; image: string; alt: string }[]`
+
+**Layout:**
+- Three-column card grid
+
+**Responsive:**
+- One column mobile
+
+### 15. `AmenitiesHighlightSection`
+**Purpose:** House-wide amenity summary.
+
+**Props:**
+- `title: string`
+- `items: string[]`
+- `image: string`
+- `alt: string`
+
+### 16. `FaqList`
+**Purpose:** Practical stay Q&A.
+
+**Props:**
+- `items: { question: string; answer: string }[]`
+
+### 17. `AlternatingFeatureBlocks`
+**Purpose:** Experiences page feature sections.
+
+**Props:**
+- `items: { title: string; body: string; image: string; alt: string }[]`
+
+### 18. `ItineraryBand`
+**Purpose:** Suggested day structure.
+
+**Props:**
+- `items: { label: string; title: string; body: string }[]`
+
+### 19. `InfoCardGrid`
+**Purpose:** Contact/stay details cards.
 
 **Props:**
 - `cards: { title: string; body: string; linkLabel?: string; linkHref?: string }[]`
 
-**Layout:**
-- Four cards in two-by-two or four-up depending width
-
-**Responsive:**
-- Two-up tablet, one-up mobile narrow
-
-### 16. `MapPlaceholder`
-**Purpose:** Non-functional branded map block.
+### 20. `MapPlaceholder`
+**Purpose:** Branded, non-embedded map panel.
 
 **Props:**
 - `title: string`
 - `address: string`
 - `note: string`
-- `image?: string`
-- `alt?: string`
 
-**Layout:**
-- Large muted card with faux map grid styling and optional exterior inset image
-
-### 17. `InquiryForm`
-**Purpose:** Reservation / event inquiry form.
+### 21. `InquiryForm`
+**Purpose:** Contact and booking inquiry form.
 
 **Props:**
 - `title: string`
 - `submitLabel: string`
 
 **Layout:**
-- Two-column fields on desktop
-- Semantic labels and visible focus states
+- Two columns desktop, one column mobile
+- Fields should be fully labeled and accessible
 
-**Responsive:**
-- Single-column below 768px
-
-### 18. `FaqList`
-**Purpose:** Stacked FAQ snippet for Contact.
+### 22. `SiteFooter`
+**Purpose:** Three-column global footer.
 
 **Props:**
-- `items: { question: string; answer: string }[]`
-
-**Layout:**
-- Accordion or visible stacked list with dividers
-
-### 19. `TestimonialGrid`
-**Purpose:** Press quotes and guest testimonials.
-
-**Props:**
-- `items: { quote: string; source: string }[]`
-
-**Layout:**
-- Three quote cards
-
-**Responsive:**
-- Stack on mobile
-
-### 20. `SiteFooter`
-**Purpose:** Global footer.
-
-**Props:**
-- none or simple content object
-
-**Layout:**
-- Three columns: address / hours / nav + reservation
-- Dark theme only
+- none
 
 ## Page Routes
 
 ### `/`
-**Title:** Harbor & Hearth | Live-Fire Restaurant & Oyster Bar in Portland, Maine
+**Title:** Harbor & Hearth | Boutique B&B in Rockport, Maine
 
-**Meta description:** Harbor & Hearth is a boutique live-fire restaurant and oyster bar in Portland’s Old Port, serving Maine ingredients with restraint, smoke, and coastal polish.
+**Meta description:** Stay close to the tide at Harbor & Hearth, a restored captain’s house in Rockport, Maine offering intimate rooms, seasonal breakfasts, and quiet harbor stays.
 
 **Sections:**
 1. Hero
-2. Intro band
-3. Signature experience grid
-4. Featured menu highlights
-5. About preview
-6. Private dining teaser
-7. Testimonials / press quotes
-8. Visit section
-9. Footer
+2. House story + stats
+3. Featured rooms
+4. Breakfast and amenities
+5. Seasonal experiences strip
+6. Testimonial quote band
+7. Booking CTA
+8. Footer
 
 ### `/about`
-**Title:** About Harbor & Hearth | Fire, Tide, and Maine Craft
+**Title:** About Harbor & Hearth | A Restored Captain’s House in Rockport
 
-**Meta description:** Meet the founders of Harbor & Hearth and learn how shipyard grit, oyster farming, and Maine sourcing shape the restaurant’s quiet, coastal point of view.
-
-**Sections:**
-1. Intro header
-2. Founding story
-3. Founder profiles
-4. Sourcing section
-5. Quote band
-6. Gallery strip
-7. Footer
-
-### `/menu`
-**Title:** Menu | Harbor & Hearth Portland, Maine
-
-**Meta description:** Explore Harbor & Hearth’s seasonal raw bar, hearth-cooked plates, desserts, and drinks — a concise menu shaped by fire, tide, and the Maine season.
+**Meta description:** Learn the story behind Harbor & Hearth, a restored 1880s captain’s house reopened as a warm, thoughtful coastal inn by a former editor and wooden-boat restorer.
 
 **Sections:**
 1. Intro
-2. Raw Bar
-3. Small Plates
-4. Hearth
-5. Desserts
-6. Cocktails / Wine / Beer
-7. Reservation CTA
-8. Footer
+2. Owners’ story
+3. House history timeline
+4. Philosophy band
+5. Hosts lifestyle block
+6. Local partnerships and sourcing
+7. Footer
 
-### `/private-dining`
-**Title:** Private Dining | Harbor & Hearth
+### `/rooms`
+**Title:** Rooms | Harbor & Hearth Rockport, Maine
 
-**Meta description:** Host intimate dinners and small gatherings at Harbor & Hearth in Portland’s Old Port. Warm service, tailored menus, and a room made for memorable evenings.
+**Meta description:** Explore the rooms at Harbor & Hearth, a quiet Rockport bed-and-breakfast with thoughtful interiors, practical comforts, and harbor-close charm.
 
 **Sections:**
-1. Hero
-2. Event types / capacity
-3. Experience inclusions
-4. Photo strip
+1. Intro banner
+2. Room grid
+3. Amenities highlights
+4. FAQ
 5. Inquiry CTA
 6. Footer
 
-### `/contact`
-**Title:** Contact Harbor & Hearth | Hours, Reservations, and Visit Info
+### `/experiences`
+**Title:** Experiences | Harbor & Hearth Rockport Guide
 
-**Meta description:** Find Harbor & Hearth in Portland’s Old Port. View hours, contact details, reservation info, and answers to common questions before your visit.
+**Meta description:** Discover slow coastal experiences around Rockport, from harbor walks and local food stops to creative retreat ideas and seasonal Maine recommendations.
 
 **Sections:**
-1. Header
-2. Contact cards
+1. Intro
+2. Three feature blocks
+3. Suggested itinerary band
+4. Partner recommendations
+5. CTA
+6. Footer
+
+### `/contact`
+**Title:** Contact Harbor & Hearth | Plan Your Rockport Stay
+
+**Meta description:** Contact Harbor & Hearth for booking inquiries, check-in details, directions, and practical information for your stay in Rockport, Maine.
+
+**Sections:**
+1. Contact intro
+2. Stay details cards
 3. Map placeholder
 4. Inquiry form
-5. FAQ snippet
+5. Travel notes / parking FAQ
 6. Footer
 
 ## Content
-Use the following copy exactly unless small implementation edits are needed for grammar or layout.
 
----
-
-## Home Page Copy
-
-### Hero
-**Eyebrow:** PORTLAND, MAINE · LIVE-FIRE RESTAURANT & OYSTER BAR
-
-**Heading:** Cooked by flame. Rooted in the coast.
-
-**Body:** Harbor & Hearth is a 38-seat neighborhood restaurant in Portland’s Old Port, where wood smoke, cold Atlantic shellfish, and quiet craft meet at the table. Come for oysters, fire-kissed plates, and a room that feels intimate from the first pour to the last ember.
-
-**Primary CTA:** Reserve a Table
-
-**Secondary CTA:** View Menu
-
-### Intro Band
-**Quote:** Fire, tide, and Maine ingredients treated with restraint.
-
-**Note:** Tucked into the Old Port, a few blocks from the working waterfront.
-
-### Signature Experience Grid
-**Card 1 title:** Live-Fire Cooking
-
-**Card 1 body:** Seafood, vegetables, and cuts from nearby farms meet open flame, smoke, and a steady hand. The result is depth without heaviness.
-
-**Card 2 title:** Oysters & Raw Bar
-
-**Card 2 body:** A rotating selection from Casco Bay and beyond, served cold, bright, and simply dressed so the water still speaks.
-
-**Card 3 title:** Seasonal Cocktails
-
-**Card 3 body:** Bracing martinis, citrus-cut highballs, and spirit-forward pours built to sit naturally beside shellfish and char.
-
-### Featured Highlights
-**Section heading:** From the hearth and the raw bar
-
-**Intro:** The menu shifts with weather, catch, and what the fire is doing best that night.
-
-**Feature 1 title:** Casco Bay oysters
-**Feature 1 description:** Mignonette, lemon, horseradish
-**Feature 1 price:** 24 / half dozen
-
-**Feature 2 title:** Charred halibut
-**Feature 2 description:** Brown butter, grilled fennel, sea herbs
-**Feature 2 price:** 38
-
-**Feature 3 title:** Ember carrots
-**Feature 3 description:** Labneh, dukkah, brassica ash
-**Feature 3 price:** 16
-
-**Feature 4 title:** Smoked haddock fritters
-**Feature 4 description:** Pickled shallot aioli
-**Feature 4 price:** 15
-
-**Feature 5 title:** Coal-roasted cabbage
-**Feature 5 description:** Rye crumbs, cultured cream, preserved lemon
-**Feature 5 price:** 18
-
-**Feature 6 title:** Buckwheat tart
-**Feature 6 description:** Burnt honey custard, sea salt caramel
-**Feature 6 price:** 14
-
-### About Preview
-**Eyebrow:** OUR STORY
-
-**Heading:** Built by two Maine trades
-
-**Body paragraphs:**
-1. Harbor & Hearth was founded by a former shipyard welder turned chef and a longtime oyster farmer from Casco Bay. One knows fire, steel, and the discipline of heat. The other knows tide, weather, and the patience of cold water.
-2. Together they built a restaurant that feels unmistakably local — polished, yes, but still grounded in the working coast that shaped it.
-
-**CTA:** Read the Story
-
-### Private Dining Teaser
-**Eyebrow:** PRIVATE DINING
-
-**Heading:** Small gatherings, held warmly
-
-**Body:** From milestone birthdays to rehearsal-adjacent dinners and client evenings, Harbor & Hearth hosts intimate groups with tailored menus, attentive pacing, and a room that already knows how to glow.
-
-**Meta line:** Best for 10–24 guests seated · partial and full-room options
-
-**CTA:** Plan an Event
-
-### Testimonials / Press Quotes
-1. **Quote:** “One of the most quietly confident dining rooms in Portland — smoke, shellfish, and service all in elegant balance.”
-   **Source:** The Forecaster, seasonal dining guide
-2. **Quote:** “A date-night place for people who care about ingredients but don’t need the performance.”
-   **Source:** Local guest note
-3. **Quote:** “The oysters are cold, the fire is real, and the room gets the light exactly right.”
-   **Source:** Weekend traveler journal
-
-### Visit Section
-**Heading:** Visit Harbor & Hearth
-
-**Address label:** Address
-**Address value:** 18 Wharf Lantern Lane, Portland, ME 04101
-
-**Hours label:** Hours
-**Hours value:** Tuesday–Thursday 5–9 PM · Friday–Saturday 5–10 PM · Sunday 4:30–8:30 PM · Closed Monday
-
-**Reservations label:** Reservations
-**Reservations value:** Walk-ins welcome when space allows. Reservations recommended for weekends and all parties of four or more.
-
-**Phone label:** Phone
-**Phone value:** (207) 555-0148
-
-**CTA:** Get in Touch
-
----
-
-## About Page Copy
-
-### Intro Header
-**Eyebrow:** ABOUT HARBOR & HEARTH
-
-**Heading:** A room shaped by heat, tide, and restraint
-
-**Body:** Harbor & Hearth draws its point of view from two Maine lives: one spent around sparks and steel, the other in cold working water. The restaurant brings those worlds together in a dining room built on focus, hospitality, and a strong sense of place.
-
-### Founding Story
-**Heading:** The founding story
-
-**Paragraph 1:** Before service and plateware, there was the shipyard. Our chef-founder learned heat first through welding — how flame changes material, how patience alters outcome, how precision matters more than spectacle.
-
-**Paragraph 2:** On the water, our co-founder spent years raising oysters in Casco Bay, learning the daily language of salinity, weather, and season. That same sensitivity now shapes the raw bar and the way the menu moves through the year.
-
-**Paragraph 3:** Harbor & Hearth sits where those disciplines meet: fire and tide, craft and welcome, coastal grit and quiet refinement.
-
-### Founder Profiles
-**Profile 1 name:** Elias Mercer
-**Profile 1 role:** Co-founder & Chef
-**Profile 1 bio:** Elias brings a welder’s discipline to the hearth — clean heat, strong technique, and a refusal to overwork good ingredients. His cooking favors smoke, texture, and clarity.
-
-**Profile 2 name:** Nora Vale
-**Profile 2 role:** Co-founder & Oyster Director
-**Profile 2 bio:** Nora has spent more than a decade around Maine shellfish. She curates the raw bar, shapes producer relationships, and keeps the restaurant anchored to the water that defines it.
-
-### Sourcing Section
-**Heading:** Sourced close. Treated simply.
-
-**Paragraph 1:** The menu is built around Maine seafood, regional farms, and a small circle of producers we trust for consistency and care.
-
-**Paragraph 2:** Expect oysters from Casco Bay, cold-water fish when the catch is right, grains and dairy from New England makers, and produce chosen for flavor over abundance.
-
-**Paragraph 3:** We do less to ingredients on purpose. Fire, acid, salt, smoke, and time do enough.
-
-### Quote Band
-**Quote:** “We want the room to feel like the coast at dusk — calm, precise, and carrying just enough edge.”
-
-**Attribution:** Harbor & Hearth founding note
-
-### CTAs
-**Primary:** Explore the Menu
-**Secondary:** Get in Touch
-
----
-
-## Menu Page Copy
-
-### Intro
-**Eyebrow:** SEASONAL MENU
-
-**Heading:** A concise menu led by fire and the water
-
-**Body:** Our offerings shift with catch, weather, and what’s coming off the hearth strongest that night. Sample items below reflect the shape of service, not a fixed daily list.
-
-### Raw Bar
-**Heading:** Raw Bar
-**Note:** Cold, bright, and close to the tide.
-
-1. Casco Bay oysters — Mignonette, lemon, horseradish — 24 / half dozen
-2. Island Creek oysters — Green peppercorn mignonette — 27 / half dozen
-3. Chilled shrimp — Smoked cocktail sauce, lemon — 21
-4. Tuna crudo — Sea beans, citrus oil, radish — 19
-
-### Small Plates
-**Heading:** Small Plates
-**Note:** Built to share, though we understand if you don’t.
-
-1. Smoked haddock fritters — Pickled shallot aioli — 15
-2. Ember carrots — Labneh, dukkah, brassica ash — 16
-3. Coal-roasted cabbage — Rye crumbs, cultured cream, preserved lemon — 18
-4. Grilled littlenecks — White wine, garlic, fennel pollen — 20
-
-### Hearth
-**Heading:** Hearth
-**Note:** The center of the room. The deepest part of the menu.
-
-1. Charred halibut — Brown butter, grilled fennel, sea herbs — 38
-2. Half roasted chicken — Black garlic jus, scorched brassicas — 32
-3. Fire-seared pork collar — Apple mostarda, chicories — 34
-4. Wood-grilled maitake — Lentils, onion broth, smoked butter — 29
-
-### Desserts
-**Heading:** Desserts
-**Note:** Quiet endings with enough contrast to matter.
-
-1. Buckwheat tart — Burnt honey custard, sea salt caramel — 14
-2. Chocolate mousse — Toasted oat crumble, espresso cream — 13
-3. Poached pear — Bay leaf syrup, mascarpone, walnut — 12
-
-### Cocktails / Wine / Beer
-**Heading:** Cocktails, Wine & Beer
-**Note:** Clean, coastal, and built for the table.
-
-**Cocktails:**
-- Wharf Martini — Gin, dry vermouth, kelp brine — 17
-- Brass Rail — Rye, amaro, burnt orange — 18
-- Cold Current — Aquavit, grapefruit, dill, tonic — 16
-
-**Wine:**
-- Focused list of mineral whites, savory rosés, and restrained reds available by the glass and bottle.
-
-**Beer:**
-- Rotating Maine lagers, saisons, and stout pours.
-
-### CTA Banner
-**Heading:** Make a night of it
-
-**Body:** Reserve ahead for weekends, celebrations, and any evening that deserves oysters first.
-
-**Primary CTA:** Reserve a Table
-**Secondary CTA:** Ask About Private Dining
-
----
-
-## Private Dining Page Copy
-
-### Hero
-**Eyebrow:** PRIVATE DINING
-
-**Heading:** Intimate dinners with warmth, polish, and a little glow
-
-**Body:** Harbor & Hearth is designed for gatherings that feel personal from the first welcome to the last plate cleared. We host small groups with flexible formats, tailored menus, and a room that already knows how to hold a memorable night.
-
-### Event Types and Capacity
-1. **Celebrations** — Birthdays, anniversaries, and reunion dinners with seated service for 10–24 guests.
-2. **Client & Team Evenings** — Quiet, design-conscious hospitality for small business dinners, hosted tastings, and relationship-building meals.
-3. **Custom Gatherings** — Flexible partial buyouts and full-room evenings for occasions that need more intimacy than spectacle.
-
-**Capacity note:** Seated events for up to 24 guests · Full-room standing reception by request
-
-### Sample Experience / Inclusions
-**Heading:** What we can arrange
-
-**Body:** Each event is tailored to the group, but private dining typically includes a seasonal shared menu, raw bar add-ons, beverage pairings, and pacing designed around conversation.
-
-**Included list:**
-- Family-style or coursed dinner formats
-- Oyster and chilled seafood add-ons
-- Curated cocktail, wine, and NA beverage pairings
-- Place cards and menu customization on request
-- Dedicated service team for the evening
-
-**Sample flow heading:** Sample evening
-
-**Sample flow:**
-- Welcome cocktail and oysters
-- Shared starters for the table
-- Choice of hearth-led mains and sides
-- Seasonal dessert finish
-
-### Inquiry CTA
-**Heading:** Start the conversation
-
-**Body:** Tell us your date, group size, and the kind of evening you have in mind. We’ll follow up with availability and a proposed format.
-
-**CTA:** Inquire Now
-
----
-
-## Contact Page Copy
-
-### Header
-**Eyebrow:** CONTACT
-
-**Heading:** Come by, call, or plan ahead
-
-**Body:** We keep things simple: clear hours, a warm welcome, and direct answers if you need them.
-
-### Contact Cards
-**Address**
-18 Wharf Lantern Lane
-Portland, ME 04101
-
-**Phone**
-(207) 555-0148
-
-**Email**
-hello@harborandhearth.com
-
-**Hours**
-Tuesday–Thursday 5–9 PM
-Friday–Saturday 5–10 PM
-Sunday 4:30–8:30 PM
-Closed Monday
-
-### Map Placeholder
-**Title:** In Portland’s Old Port
-
-**Address:** A short walk from the waterfront, tucked just off the busier cobblestone stretch.
-
-**Note:** Street parking and nearby garages available. Rideshare drop-off recommended on busy weekend evenings.
-
-### Form
-**Title:** Reservation & Inquiry Form
-
-**Fields:**
-- Name
-- Email
-- Phone
-- Desired date
-- Party size
-- Inquiry type
-- Message
-
-**Inquiry type options:**
-- Reservation question
-- Private dining
-- General inquiry
-- Press / partnership
-
-**Submit button:** Send Inquiry
-
-### FAQ
-1. **Do you accept walk-ins?** Yes, when space allows. Bar and counter availability shifts nightly, so reservations are recommended for weekends.
-2. **Where should we park?** There is metered street parking nearby plus several public garages in the Old Port.
-3. **Can you accommodate dietary needs?** We can usually accommodate common dietary preferences with notice. Let us know when booking.
-4. **Is private dining available for smaller groups?** Yes. We host intimate gatherings and can suggest the best format based on your group size and date.
-
-### Footer Copy
-**Address heading:** Harbor & Hearth
-**Address text:** 18 Wharf Lantern Lane
-Portland, ME 04101
-
-**Hours heading:** Hours
-**Hours text:** Tue–Thu 5–9 PM
-Fri–Sat 5–10 PM
-Sun 4:30–8:30 PM
-
-**Navigation heading:** Explore
-**Links:** Home / About / Menu / Private Dining / Contact
-
-**Reservation CTA:** Reserve a Table
-
-**Footer note:** Cooked by flame. Rooted in the coast.
+### Global Navigation
+- Left links: `About`, `Rooms`
+- Right links: `Experiences`, `Contact`
+- Primary CTA: `Book an Inquiry`
+
+### Footer Content
+**Column 1 — Stay**
+- Heading: `Harbor & Hearth`
+- Body: `A nine-room coastal inn in a restored captain’s house overlooking Rockport Harbor.`
+- Address: `12 Harbor Lane, Rockport, ME 04856`
+
+**Column 2 — Explore**
+- `Home`
+- `About`
+- `Rooms`
+- `Experiences`
+- `Contact`
+
+**Column 3 — Reach Out**
+- Email: `hello@harborandhearth.com`
+- Phone: `(207) 555-0188`
+- Newsletter label: `Notes from the harbor`
+- Newsletter button: `Join the List`
+- CTA button: `Plan Your Stay`
+
+**Footer small print:** `© Harbor & Hearth. Thoughtful stays in Rockport, Maine.`
+
+### Home Page Copy
+**Hero eyebrow:** `ROCKPORT, MAINE`
+**Hero heading:** `A harbor house for slow mornings and thoughtful stays.`
+**Hero body:** `Harbor & Hearth is a nine-room bed-and-breakfast in a restored 1880s captain’s house overlooking Rockport Harbor. Come for salt air, seasonal breakfasts, and the kind of quiet that settles in quickly.`
+**Primary CTA:** `View Rooms`
+**Secondary CTA:** `Contact / Book Inquiry`
+
+**House story section heading:** `Historic bones. Present-day ease.`
+**Paragraph 1:** `The house has watched the harbor for well over a century. Today, its old proportions, creaking stairs, and tall windows remain, joined by warm bedding, calm bathrooms, and spaces designed to feel considered rather than overdone.`
+**Paragraph 2:** `Everything here is meant to slow the pace just enough: coffee before the town wakes, notes left beside your breakfast, and a short walk to the water whenever the light looks especially good.`
+
+**Stats:**
+- `9` — `guest rooms` — `Each with its own mood and layout.`
+- `5 min` — `to the harbor` — `Walkable to the water, galleries, and cafés.`
+- `Seasonal` — `breakfast served` — `Local pastries, fruit, coffee, and savory morning dishes.`
+
+**Featured rooms heading:** `Rooms with quiet character.`
+**Featured rooms intro:** `No two rooms are exactly alike, but all are built around the same feeling: soft light, simple comfort, and a little room to exhale.`
+
+**Room card 1:**
+- Name: `Captain’s Room`
+- Summary: `A corner room with harbor-facing light, a queen bed, and a reading chair by the window.`
+- Meta: `Queen bed · Sleeps 2`
+
+**Room card 2:**
+- Name: `Harbor Suite`
+- Summary: `Our most spacious stay, with a king bed, sitting area, and a calm palette of oat, blue, and ash wood.`
+- Meta: `King bed · Sleeps 2`
+
+**Room card 3:**
+- Name: `Top Floor Queen`
+- Summary: `Tucked beneath the eaves with a queen bed, vintage desk, and a quiet sense of retreat.`
+- Meta: `Queen bed · Sleeps 2`
+
+**Breakfast section heading:** `Breakfast, done with care.`
+**Breakfast body:**
+- `Each morning begins with house-made touches and local ingredients: warm scones, fruit in season, strong coffee, and a changing savory plate shaped by the market and the weather.`
+- `Beyond the breakfast room, the house offers the comforts that matter most — fast Wi‑Fi, good showers, honest recommendations, and spaces that never feel busy.`
+
+**Amenities list:**
+- `Seasonal breakfast included`
+- `Ensuite baths in every room`
+- `Fast Wi‑Fi throughout the house`
+- `Writing desks in select rooms`
+- `Tea and pantry corner`
+- `Walkable harbor location`
+
+**Experiences heading:** `A stay shaped by the season.`
+**Experience 1 title:** `Harbor mornings`
+**Experience 1 body:** `Walk down to the water with coffee in hand, then come back to breakfast as the town eases into the day.`
+**Experience 2 title:** `Coastal wandering`
+**Experience 2 body:** `Spend the afternoon driving the quiet roads, browsing nearby galleries, or taking the long way along the shoreline.`
+**Experience 3 title:** `Creative retreats`
+**Experience 3 body:** `Book a few rooms — or the whole house — for writing days, design resets, and small gatherings that need calm more than spectacle.`
+
+**Quote band main quote:** `“The rare kind of stay that feels both beautifully kept and entirely unforced.”`
+**Small quote 1:** `“Breakfast alone is worth planning a midweek escape around.” — Guest note`
+**Small quote 2:** `“Thoughtful in all the right ways.” — Weekend traveler`
+
+**Final CTA heading:** `Planning a quiet few days by the water?`
+**Final CTA body:** `With only nine rooms, Harbor & Hearth is best for guests who like intimate places and unhurried mornings. Send an inquiry and we’ll help shape the stay.`
+**Final CTA primary:** `Plan Your Stay`
+**Final CTA secondary:** `View Rooms`
+
+### About Page Copy
+**Intro eyebrow:** `OUR STORY`
+**Intro heading:** `A house brought back to life, gently.`
+**Intro body:** `Harbor & Hearth began with a shared instinct: to make a historic coastal house feel warm, useful, and deeply personal again.`
+
+**Owners’ story heading:** `From books and boats to breakfast and light.`
+**Paragraph 1:** `The inn is the work of two owners whose lives already moved at the edge of language and craft. One spent years editing manuscripts and shaping stories sentence by sentence. The other restored wooden boats, working patiently with grain, joinery, and weathered hulls.`
+**Paragraph 2:** `When they found the house overlooking Rockport Harbor, they saw not a project to polish into perfection but a place worth listening to. Rooms were restored with restraint. Original details were kept wherever possible. Comfort was added quietly, with the goal of making guests feel held rather than impressed.`
+**Paragraph 3:** `The result is an inn for people who notice the right things: good linens, good coffee, old wood, harbor fog, and the pleasure of being somewhere with a clear point of view.`
+
+**Timeline heading:** `A harbor house across time.`
+**Timeline items:**
+- `1880` — `Built as a captain’s house overlooking the harbor.`
+- `1920s` — `Welcomed generations of summer guests as Rockport became a seasonal coastal stop.`
+- `2023` — `Careful restoration began, with original trim, floors, and windows preserved wherever possible.`
+- `2025` — `Harbor & Hearth reopened as a nine-room inn centered on slow travel and local hospitality.`
+
+**Philosophy quote:** `We wanted the house to feel calm, useful, and quietly beautiful — never overdesigned, never anonymous.`
+**Philosophy body:** `That means thoughtful modern comfort, breakfasts worth lingering over, and recommendations that come from people who genuinely know the coast. The luxury here is not excess. It is closeness to place.`
+
+**Lifestyle heading:** `Hospitality in the details.`
+**Lifestyle paragraph 1:** `You’ll feel it in the handwritten notes, the stack of books left in the sitting room, the flowers clipped from the garden, and the way breakfast arrives without fuss.`
+**Lifestyle paragraph 2:** `You’ll also feel it in the practical things: clear directions, useful local advice, rooms that are easy to settle into, and a house that knows how to be quiet.`
+
+**Local sourcing heading:** `Nearby makers, growers, and guides.`
+**Local sourcing body:**
+- `Breakfast starts with local bread, fruit, preserves, and coffee whenever the season allows.`
+- `The pantry draws from neighboring farms and Maine producers, while guest recommendations favor the kinds of small places you’d want a friend to tell you about.`
+- `For guests looking to explore, we point to harbor walks, sailing outings, museums, bookshops, and a few very good places to eat.`
+
+**Local partner cards:**
+- `Harbor Bakehouse` — `Morning pastries and crusty loaves from just up the road.`
+- `Aldermere Farm` — `Seasonal produce and pantry staples shaped by the Maine growing season.`
+- `Owls Head Sailing` — `Quiet coastal outings for guests who want to see the harbor from the water.`
+- `Camden Design Shop` — `A favorite for books, objects, and gifts with a local point of view.`
+
+**About CTA labels:** `Explore Rooms`, `Get in Touch`
+
+### Rooms Page Copy
+**Intro eyebrow:** `ROOMS`
+**Intro heading:** `Nine rooms, each with its own rhythm.`
+**Intro body:** `Every room at Harbor & Hearth is a little different in layout and light, but all are designed for the same kind of stay: calm, practical, and deeply comfortable.`
+
+**Room cards:**
+1. `Captain’s Room` — `Queen bed` — `Sleeps 2` — `Harbor-facing morning light, painted floors, and a reading chair by the front window.`
+2. `Harbor Suite` — `King bed` — `Sleeps 2` — `A spacious room with a sitting area, soft neutrals, and the house’s most open view.`
+3. `Top Floor Queen` — `Queen bed` — `Sleeps 2` — `Tucked under the eaves with a writing desk and a quiet, tucked-away feel.`
+4. `Garden Room` — `Queen bed` — `Sleeps 2` — `Soft green-gray tones, garden outlook, and an easy, restful layout.`
+5. `Map Room` — `Queen bed` — `Sleeps 2` — `Vintage nautical prints, warm lamplight, and a comfortable space for longer stays.`
+6. `Harbor Twin` — `Two twin beds` — `Sleeps 2` — `Ideal for friends or retreat guests, with simple lines and crisp bedding.`
+7. `Editor’s Room` — `Full bed` — `Sleeps 1–2` — `Compact, quiet, and bookish, with built-in shelves and a small desk.`
+8. `Mast Room` — `Queen bed` — `Sleeps 2` — `Clean-lined and bright, with a restrained coastal palette and extra floor space.`
+9. `South Light Room` — `Queen bed` — `Sleeps 2` — `A warm afternoon room with layered textiles and a particularly good chair.`
+
+**Amenities heading:** `Everything you need. Nothing too much.`
+**Amenities items:**
+- `Ensuite bath with walk-in shower`
+- `Wi‑Fi and good workspace in select rooms`
+- `House breakfast included each morning`
+- `Heating and cooling for all-season stays`
+- `Pantry corner with tea, sparkling water, and evening cookies`
+- `Easy walk to harbor, cafés, and galleries`
+
+**FAQ items:**
+- `What time is check-in?` — `Check-in runs from 3:00 PM to 7:00 PM. Later arrivals can be arranged with advance notice.`
+- `Do you allow pets?` — `At this time, Harbor & Hearth is not a pet-friendly property.`
+- `Is breakfast included?` — `Yes. A seasonal breakfast is included with every stay and served each morning in the dining room.`
+- `Do you take full-house bookings?` — `Yes. Small creative retreats and whole-house bookings are available on request.`
+- `Is parking available?` — `Yes. Complimentary on-site parking is available for all guests.`
+
+**Rooms CTA heading:** `Looking for dates or a full-house retreat?`
+**Rooms CTA body:** `Send an inquiry and we’ll guide you toward the room — or house setup — that fits your stay best.`
+**Rooms CTA primary:** `Inquire About Availability`
+**Rooms CTA secondary:** `View House Amenities`
+
+### Experiences Page Copy
+**Intro eyebrow:** `EXPERIENCES`
+**Intro heading:** `Rockport, at an unhurried pace.`
+**Intro body:** `Harbor & Hearth is close to the harbor, but the real draw is how easily the days unfold from here: coffee, shoreline air, good food, a long walk, and room to think.`
+
+**Feature block 1 title:** `Harbor walks`
+**Feature block 1 body:** `Start with the water. Walk the harbor early, watch the boats lift in the light, and follow the shoreline paths before breakfast or just after.`
+
+**Feature block 2 title:** `Local food`
+**Feature block 2 body:** `We’ll point you toward oyster shacks, quiet dinner rooms, bakeries worth the stop, and seasonal places that get the mood of the coast right.`
+
+**Feature block 3 title:** `Creative retreats`
+**Feature block 3 body:** `For writers, designers, and small teams, the house works beautifully as a low-key retreat setting — enough structure to gather, enough quiet to actually think.`
+
+**Itinerary heading:** `A day nearby, well spent.`
+**Itinerary cards:**
+- `Morning` — `Coffee, harbor walk, breakfast back at the house.`
+- `Afternoon` — `Browse Rockport and Camden, stop for lunch, then take the scenic road or sail if the weather is right.`
+- `Evening` — `Return for a slow hour on the porch before dinner and an early night.`
+
+**Partner recommendations heading:** `Places we often send guests.`
+**Partner recommendation cards:**
+- `Rockport Marine Park` — `For a short walk, harbor views, and a good sense of the town.`
+- `Camden Hills` — `Best for bigger views and an easy half-day outing.`
+- `Long Grain` — `A dependable dinner recommendation nearby.`
+- `Owls Head Transportation Museum` — `A smart stop for guests who like craft, history, and objects.`
+
+**Experiences CTA heading:** `Want help shaping your stay?`
+**Experiences CTA body:** `Tell us what kind of trip you’re after and we’ll suggest a room, timing, and a few favorite places nearby.`
+**Experiences CTA primary:** `Plan Your Visit`
+
+### Contact Page Copy
+**Intro eyebrow:** `CONTACT`
+**Intro heading:** `Plan your stay at Harbor & Hearth.`
+**Intro body:** `If you have dates in mind, questions about rooms, or want to ask about a retreat stay, send us a note. We’ll get back to you with clear answers and next steps.`
+
+**Detail cards:**
+- `Address` — `12 Harbor Lane, Rockport, ME 04856`
+- `Phone` — `(207) 555-0188`
+- `Email` — `hello@harborandhearth.com`
+- `Check-in` — `3:00 PM–7:00 PM · Check-out by 11:00 AM`
+
+**Map placeholder heading:** `Find us just above Rockport Harbor.`
+**Map placeholder body:** `A short walk from the harbor, galleries, and village center, with on-site parking for all guests.`
+
+**Form title:** `Send an inquiry`
+**Form fields:**
+- `Name`
+- `Email`
+- `Phone`
+- `Preferred dates`
+- `Room or retreat interest`
+- `Guest count`
+- `Message`
+- Submit button: `Send Inquiry`
+
+**Travel notes heading:** `Helpful travel notes`
+**Travel notes:**
+- `Parking is available on-site for all guests.`
+- `The inn is about a 20-minute drive from Knox County Regional Airport.`
+- `Portland is reachable in roughly two hours by car for weekend arrivals.`
+- `Please let us know in advance about mobility needs so we can guide you to the most suitable room.`
+
+**Secondary CTA:** `Call Now`
 
 ## Image References
-
-### Core image list
-1. Home hero — `https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=1100&fit=crop`
-   - Use on `/`
-   - Alt: Intimate restaurant dining room with warm light and seated guests
-2. Live-fire card — `https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=900&h=700&fit=crop`
-   - Use on `/`
-   - Alt: Chef working over open flame in a restaurant kitchen
-3. Oysters card — `https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=900&h=700&fit=crop`
-   - Use on `/`
-   - Alt: Fresh oysters served on ice with lemon
-4. Cocktail card — `https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900&h=700&fit=crop`
-   - Use on `/`
-   - Alt: Amber cocktail in a stemmed glass on a dim bar
-5. Featured dish — `https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&h=900&fit=crop`
-   - Use on `/`
-   - Alt: Refined seafood plate with char and sauce detail
-6. Vegetable plate — `https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&h=900&fit=crop`
-   - Use on `/`
-   - Alt: Fire-roasted vegetable dish plated on stoneware
-7. About preview / private dining support — `https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&h=1400&fit=crop`
-   - Use on `/` and `/private-dining`
-   - Alt: Chef plating food in a warm kitchen
-8. Group dining — `https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&h=900&fit=crop`
-   - Use on `/`
-   - Alt: Friends gathered around a candlelit dinner table
-9. Exterior / neighborhood — `https://images.unsplash.com/photo-1523538290088-51e3e7d2a8d8?w=1200&h=900&fit=crop`
-   - Use on `/`
-   - Alt: Historic city street with storefronts at dusk
-10. About intro — `https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=900&fit=crop`
-   - Use on `/about` and `/private-dining`
-   - Alt: Refined restaurant table setting in warm light
-11. Founding story — `https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1100&h=1300&fit=crop`
-   - Use on `/about`
-   - Alt: Kitchen workspace with chef preparing a dish
-12. Chef founder portrait — `https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=900&h=1100&fit=crop`
-   - Use on `/about`
-   - Alt: Chef portrait in a professional kitchen
-13. Oyster founder detail — `https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=900&h=1100&fit=crop`
-   - Use on `/about`
-   - Alt: Hands holding shellfish over a work surface
-14. Seafood sourcing — `https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1000&h=800&fit=crop`
-   - Use on `/about`
-   - Alt: Fresh shellfish and seafood arranged on ice
-15. Produce sourcing — `https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&h=800&fit=crop`
-   - Use on `/about`
-   - Alt: Seasonal vegetables prepared for service
-16. About gallery interior — `https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&h=700&fit=crop`
-   - Use on `/about`
-   - Alt: Restaurant interior with dark seating and ambient light
-17. About gallery wine — `https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&h=700&fit=crop`
-   - Use on `/about`
-   - Alt: Wine glasses and bottle on a softly lit table
-18. About gallery plate — `https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&h=700&fit=crop`
-   - Use on `/about`
-   - Alt: Detailed plated meal photographed from above
-19. About gallery linen — `https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900&h=700&fit=crop`
-   - Use on `/about`
-   - Alt: Tabletop with folded linen, cutlery, and glassware
-20. Menu intro — `https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000&h=800&fit=crop`
-   - Use on `/menu`
-   - Alt: Carefully plated seafood dish on a dark table
-21. Menu raw bar — `https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=1000&h=800&fit=crop`
-   - Use on `/menu`
-   - Alt: Oysters and shellfish served on crushed ice
-22. Menu hearth — `https://images.unsplash.com/photo-1559847844-5315695dadae?w=1000&h=800&fit=crop`
-   - Use on `/menu`
-   - Alt: Main course with grilled fish and charred vegetables
-23. Menu cocktail — `https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1000&h=800&fit=crop`
-   - Use on `/menu`
-   - Alt: Cocktail with citrus garnish on a moody bar top
-24. Private dining hero — `https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&h=900&fit=crop`
-   - Use on `/private-dining`
-   - Alt: Elegant dinner gathering around a long table
-25. Private dining detail — `https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=1000&h=800&fit=crop`
-   - Use on `/private-dining`
-   - Alt: Close-up of place settings and dinner details
-26. Contact exterior — `https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1000&h=700&fit=crop`
-   - Use on `/contact`
-   - Alt: City street with storefronts and evening light
+1. Home hero — `https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&h=1100&fit=crop` — `1600x1100` — Alt: `Coastal house overlooking water at golden hour` — Home hero background
+2. Home story image — `https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200&h=900&fit=crop` — `1200x900` — Alt: `Historic shingled home with porch and soft evening light` — Home story section
+3. Home room preview 1 — `https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Bright bedroom with crisp linens and coastal light` — Featured rooms
+4. Home room preview 2 — `https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Refined guest room with layered bedding and soft natural textures` — Featured rooms
+5. Home room preview 3 — `https://images.unsplash.com/photo-1505693416388-36c4d0d5ad32?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Cozy attic-style room with white bedding and warm wood accents` — Featured rooms
+6. Home breakfast — `https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1200&h=1000&fit=crop` — `1200x1000` — Alt: `Seasonal breakfast spread with fruit, coffee, and pastries` — Breakfast section
+7. Home experiences — `https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200&h=800&fit=crop` — `1200x800` — Alt: `Calm harbor water and rocky Maine shoreline` — Experiences strip
+8. About intro — `https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&h=900&fit=crop` — `1600x900` — Alt: `New England coastal landscape with soft atmospheric light` — About intro
+9. About owners — `https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1100&h=1300&fit=crop` — `1100x1300` — Alt: `Couple standing together in natural light beside a window` — Owners’ story
+10. About history — `https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Weathered clapboard and window detail on an old house` — Timeline section
+11. About lifestyle 1 — `https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&h=1100&fit=crop` — `1000x1100` — Alt: `Hands pouring coffee beside breakfast service items` — Hosts lifestyle
+12. About lifestyle 2 — `https://images.unsplash.com/photo-1517705008128-361805f42e86?w=1000&h=1100&fit=crop` — `1000x1100` — Alt: `Hands working carefully with wood and small tools` — Hosts lifestyle
+13. About sourcing 1 — `https://images.unsplash.com/photo-1466721591366-2d5fba72006d?w=1000&h=800&fit=crop` — `1000x800` — Alt: `Fresh bread and pastries arranged on a wooden table` — Local sourcing
+14. About sourcing 2 — `https://images.unsplash.com/photo-1455274111113-575d080ce8cd?w=1000&h=800&fit=crop` — `1000x800` — Alt: `Basket of market produce in natural morning light` — Local sourcing
+15. Rooms intro — `https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&h=900&fit=crop` — `1600x900` — Alt: `Calm bedroom interior with pale bedding and window light` — Rooms intro banner
+16. Rooms card 1 — `https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Guest room with upholstered bed and soft linen palette` — Room grid
+17. Rooms card 2 — `https://images.unsplash.com/photo-1505693416388-36c4d0d5ad32?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Sunlit bedroom with white bedding and sloped ceiling` — Room grid
+18. Rooms card 3 — `https://images.unsplash.com/photo-1505693416388-4f89a50f17b2?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Bedroom corner with chair, bed, and warm neutral tones` — Room grid
+19. Rooms card 4 — `https://images.unsplash.com/photo-1505693530931-2a5b6e37e4a4?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Boutique guest room with layered blankets and bedside lamp` — Room grid
+20. Rooms card 5 — `https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Minimal bath and vanity area with clean finishes` — Room grid
+21. Rooms card 6 — `https://images.unsplash.com/photo-1505693416388-2f2b7bdbb2ff?w=1000&h=1200&fit=crop` — `1000x1200` — Alt: `Comfortable room with desk, bed, and calm coastal palette` — Room grid
+22. Rooms amenities — `https://images.unsplash.com/photo-1505693416388-4f89a50f17b2?w=1200&h=900&fit=crop` — `1200x900` — Alt: `Reading chair and guest room corner with soft natural light` — Amenities section
+23. Experiences intro — `https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&h=900&fit=crop` — `1400x900` — Alt: `Maine-like coastline with open water and pale sky` — Experiences intro
+24. Harbor walks — `https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=1200&h=900&fit=crop` — `1200x900` — Alt: `Couple walking along a shoreline path near the water` — Feature block
+25. Local food — `https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=900&fit=crop` — `1200x900` — Alt: `Table set for a local meal in warm light` — Feature block
+26. Creative retreats — `https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&h=900&fit=crop` — `1200x900` — Alt: `Bright workspace with notebooks, coffee, and window light` — Feature block
+27. Partner recommendations — `https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&h=800&fit=crop` — `1200x800` — Alt: `Sailboat on calm water near a coastal town` — Partner recommendations
+28. Contact intro image — `https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1000&h=700&fit=crop` — `1000x700` — Alt: `Small coastal inn exterior with hydrangeas and front steps` — Contact intro
 
 ## Logo & Favicon SVG
-
-### Logo
+### Logo SVG
 ```svg
-<svg width="220" height="48" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harbor & Hearth logo">
-  <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="24" cy="24" r="16"/>
-    <path d="M18 29C18 22.5 23 19 24 13C27 16 30 20 30 24C30 29 26.5 33 22 33C18.8 33 16 30.6 16 27.4C16 25.3 17 23.7 18.6 22.2"/>
-    <path d="M13 26.5C16 25 18.6 24.5 21.4 25C24.2 25.5 26.7 27.1 30 27C32.2 26.9 34 26.2 35 25.4"/>
+<svg width="232" height="52" viewBox="0 0 232 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harbor & Hearth logo">
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 13H37L34 8H26L23 13Z"/>
+    <path d="M25 13V35C25 39.418 28.582 43 33 43C37.418 43 41 39.418 41 35V13"/>
+    <path d="M27 18H39"/>
+    <path d="M29 22V33H37V22"/>
+    <path d="M31 22L33 20L35 22"/>
+    <path d="M24 35H42"/>
   </g>
-  <text x="54" y="20" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" letter-spacing="1.2">HARBOR</text>
-  <text x="54" y="38" fill="currentColor" font-family="Manrope, sans-serif" font-size="11" font-weight="600" letter-spacing="3.4">&amp; HEARTH</text>
+  <text x="56" y="24" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="28" font-weight="700" letter-spacing="0.8">Harbor &amp; Hearth</text>
+  <text x="58" y="40" fill="currentColor" font-family="Public Sans, sans-serif" font-size="10" font-weight="500" letter-spacing="3.1">ROCKPORT, MAINE</text>
 </svg>
 ```
 
-### Favicon
+### Favicon SVG
 ```svg
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M31 10C36 15 40 20 40 28C40 37 33.5 44 25.5 44C19.2 44 14 39.2 14 33C14 28.8 16.1 25.4 19.8 22.6C20.4 28 24.8 31.2 29.8 31.2C34.2 31.2 38.6 29.5 44 26.8C42.4 31 39.2 34.2 34.6 35.6C30.8 36.7 26.8 36.6 22.4 35.4C25.2 38.4 28.4 40 32 40C38.7 40 44 34.5 44 27.8C44 20.6 39.5 14.7 31 10Z" fill="#17313A"/>
+  <path d="M22 18H42L38 12H26L22 18Z" fill="#1F3A4A"/>
+  <path d="M25 18H39V42C39 47.523 34.523 52 29 52C23.477 52 19 47.523 19 42V18H25Z" fill="#1F3A4A"/>
+  <path d="M28 27L32 23L36 27V40H28V27Z" fill="#F7F3EC"/>
 </svg>
 ```
 
 ## Responsive Notes
-- Below `960px`: all two-column editorial layouts become single-column stacks
-- Below `900px`: desktop nav hides; drawer nav activates
-- Menu highlight cards on mobile should become horizontal snap-scroll cards before the full text menu list
-- Maintain h1 at `44px` on mobile
-- Body text stays at `18px` unless spacing forces `17px` minimum; do not go smaller visually than comfortable reading size
-- Footer shifts from three columns to stacked blocks with clear spacing
-- Contact cards collapse from four-across to two-across on tablet, one-per-row on narrow mobile
-- Maintain strong tap targets: buttons minimum `44px` height
-- Preserve image crops with `object-cover`; prioritize center-left crop for people and upper-center crop for table scenes
-- Motion should reduce or disable cleanly under `prefers-reduced-motion`
-
-## Accessibility Notes
-- Use semantic heading order: one `h1` per page, descending structure after that
-- All images require descriptive alt text from the image reference list
-- Buttons and links need visible focus states in brass or ember orange with AA-compliant contrast
-- Nav drawer must trap focus when open and close on Escape
-- Form fields must have visible labels, not placeholder-only UI
-- Maintain contrast ratios from the approved palette rules
+- **Desktop (1280px and up):** centered logo nav with split links, 3-column room grids, offset image/copy compositions, footer in 3 columns.
+- **Tablet (768px–1023px):** nav collapses to drawer, two-column sections usually remain two-column until content becomes cramped, room grids drop from 3 to 2 where needed.
+- **Mobile (below 768px):** all major sections stack, CTA buttons go full width, room grids become single column, timeline becomes a simple vertical stack, forms become single column.
+- Hero content should narrow and move slightly lower on smaller screens to preserve image impact.
+- Keep generous vertical spacing even when stacking; do not compress the layout too hard.
+- Ensure inquiry CTA remains obvious in header or first viewport across breakpoints.
+- All images should use `object-cover` with carefully set heights to avoid awkward crops.
+- Footer columns stack in order: brand details, links, contact/newsletter.

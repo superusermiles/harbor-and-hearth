@@ -2,53 +2,57 @@
 
 ## Business Snapshot
 - **Business name:** Harbor & Hearth
-- **Location:** Old Port, Portland, Maine, USA
-- **Tagline:** Cooked by flame. Rooted in the coast.
+- **Location:** Rockport, Maine, USA
+- **Tagline:** Stay close to the tide.
 
 ## What They Do
-Harbor & Hearth is a 38-seat live-fire restaurant and oyster bar shaped by two Maine trades: the heat and metal of the shipyard, and the cold, mineral clarity of Casco Bay. The room should feel intimate and quietly cinematic — smoke curling off the hearth, oysters packed in crushed ice, brass catching low light, and plates that show restraint instead of fuss. This is not a rustic dockside cliché. It is coastal craft with polish.
+Harbor & Hearth is a 9-room boutique bed-and-breakfast set inside a restored 1880s captain’s house overlooking Rockport Harbor. The stay blends maritime history with quiet contemporary comfort: painted floorboards, worn wood, harbor light through tall windows, linen-soft bedrooms, local breakfasts, and details that feel collected rather than staged. It is intimate, thoughtful, and grounded — a place for guests who want the Maine coast to feel personal instead of packaged.
 
-The menu centers on fire, tide, and seasonality: oysters, charcoal-kissed seafood, vegetables blistered over flame, deeply considered cocktails, and a compact dining experience that feels special without ever feeling stiff.
+The inn is shaped by the owners’ backgrounds: a former book editor and a wooden-boat restorer who reopened the house as a slow-travel retreat. The experience centers on seasonal mornings, walkable harbor days, guided local recommendations, and evenings that feel hushed, warm, and restorative.
 
 ## Target Audience
-- Portland locals who notice sourcing, technique, and room atmosphere
-- Couples booking date nights and anniversaries who want intimacy without pretension
-- Design-conscious travelers staying in the Old Port who seek a memorable dinner with a distinct sense of place
-- Small groups celebrating birthdays, client dinners, or reunion meals who want a polished but unstuffy private experience
+- Weekend travelers from Boston and Portland who want a coastal escape without resort excess
+- Couples planning anniversaries, proposal weekends, or quiet getaways with character
+- Solo travelers and remote workers taking midweek breaks to read, write, reset, and work slowly
+- Small creative groups booking the house for writing retreats, design off-sites, or intimate gatherings
 
 ## Brand Voice
-Warm. Tactile. Confident. Understated. Salt-air elegant. Craft-driven. The copy should sound like someone who knows exactly what they are doing and doesn’t need to over-explain it.
+Warm. Refined. Calm. Personal. Lightly editorial. Coastal without cliché. The voice should feel observant and tactile, like a handwritten recommendation from someone with very good taste who knows the harbor by heart.
 
-## Core Promise
-Fire, tide, and Maine ingredients treated with restraint.
+## Core Messages
+- Historic house, modern comfort
+- Intimate coastal stay with character
+- Walkable harbor location
+- Seasonal breakfasts and locally guided experiences
 
 ## Pages Needed
-1. **Home** — Atmosphere-first landing page that drives reservations and introduces the restaurant’s signature experience.
-2. **About** — Founding story, craft philosophy, and ingredient sourcing that build trust and depth.
-3. **Menu** — Clear seasonal menu presentation with enough imagery to support appetite without distracting from the listings.
-4. **Private Dining** — Small-event page focused on intimate group dinners, celebrations, and tailored gatherings.
-5. **Contact** — Address, hours, reservation/contact options, map placeholder, and practical visit info.
+1. **Home** — Place-first landing page that introduces the inn, frames the mood, and moves guests toward room browsing or inquiry.
+2. **About** — Owners’ story, the house’s history, and the philosophy behind the stay.
+3. **Rooms** — Room collection, amenities, practical details, and availability inquiry prompt.
+4. **Experiences** — Seasonal harbor activities, local food recommendations, and small retreat positioning.
+5. **Contact** — Inquiry form, stay details, map placeholder, directions, and parking/check-in information.
 
 ## Client-Specific Requirements
-- Use the exact approved color tokens:
-  - `--primary: #17313A`
-  - `--secondary: #B88A52`
-  - `--accent: #D96F3D`
-  - `--background: #F6F1E8`
-  - `--text: #142126`
-  - `--muted: #D8CEC0`
-- Use **Cormorant Garamond** for headings and **Manrope** for body text.
-- Hero should be a full-bleed atmospheric image with dark overlay and left-aligned headline.
-- Navigation starts transparent over the hero and becomes a solid warm background on scroll.
-- Site rhythm should alternate warm light sections with dark full-width breaks.
-- Footer should use a three-column layout with address, hours, nav, and reservation CTA.
-- Keep interactions subtle: soft fade/slide reveals, gentle lift on buttons, underline reveal on links.
+- Use the approved color tokens exactly:
+  - `--primary: #1F3A4A`
+  - `--secondary: #D8C3A5`
+  - `--accent: #C96F4A`
+  - `--background: #F7F3EC`
+  - `--text: #1B1B1B`
+  - `--muted: #6E7A80`
+- Use **Cormorant Garamond** for headings and **Public Sans** for body text.
+- Desktop navigation should use a centered wordmark with links split left/right.
+- Hero should be a full-bleed harbor or exterior image with a soft overlay and editorial text block.
+- Footer should use a three-column layout with stay details, quick links, and newsletter/contact.
+- Keep the site airy, with alternating light and dark bands and occasional warm callout panels.
+- Motion should stay restrained: soft fade-up reveals, gentle button lift, subtle image zoom.
 - Mobile behavior:
-  - Two-column layouts stack below 960px
-  - Nav collapses to a drawer below 900px
-  - Menu highlights become swipeable cards on mobile
-- Include believable but clearly presentational restaurant copy, menu items, and contact details.
-- Use semantic headings and accessible alt text across the site.
+  - Hero content stacks early
+  - Image grids collapse from 3 columns to 1
+  - Navigation becomes a drawer below tablet width
+  - Booking CTA remains visible and easy to reach
+- Include believable but clearly presentational hospitality copy, stay details, and inquiry content.
+- All text/background pairings must maintain strong contrast.
 
 ## Creative Positioning
-Harbor & Hearth should feel like Maine seen through a refined editorial lens: live fire, oyster shells, sailcloth tones, brushed brass, slate, and cold harbor light. The right impression is intimate and memorable, not loud; local and grounded, not nostalgic; elegant, but with enough grit to feel earned.
+Harbor & Hearth should feel like a quiet corner of coastal Maine seen through an editorial lens: harbor fog, weathered clapboard, oat-colored textiles, terracotta pottery, old paperbacks, candle glow, and the slow confidence of a house that has been carefully brought back to life. The goal is not luxury theater. It is intimacy, texture, and trust.
