@@ -23,9 +23,11 @@
 - [x] Footer complete with contact info
 
 ## Issues Found
-- SEO mismatch: `site/app/sitemap.ts` includes `/private-dining/` and `/menu/`, but those pages are outside the Harbor & Hearth brief and return 404 on the live site. This creates broken URLs in the sitemap and makes the metadata/indexing work inconsistent with the implemented pages.
-- Content mismatch in report baseline: the previous review report claimed Manrope typography, but the implemented and configured body font is Public Sans. This has been corrected here.
-- Minor spec deviation: the contact page uses a styled map note panel rather than an actual map embed. This is acceptable because the brief only requires a map placeholder.
+- Live sitemap.xml is fixed and now only lists implemented guest-facing routes: `/`, `/about/`, `/rooms/`, `/experiences/`, and `/contact/`.
+- robots.txt is live, returns HTTP 200, and points to the correct sitemap URL.
+- However, the live site still exposes two extra implemented routes that do not belong to the Harbor & Hearth brief: `/menu` and `/private-dining`.
+- Both extra routes render restaurant-focused Portland, Maine content ("Seafood restaurant menu in Portland Maine" and "Private dining in Portland Maine") that conflicts with the inn brand, location, and required page set.
+- Because these pages are live and publicly accessible, the site content does not fully match the brief even though they were removed from the sitemap.
 
 ## Verdict
-Harbor & Hearth is visually strong and the core guest-facing experience is in good shape: the live site is up, the five required pages render, content is polished, imagery loads, navigation works, the logo and favicon are present, and the layouts hold across desktop, tablet, and mobile. However, this review is a FAIL because the SEO-visible implementation is not fully consistent with the implemented site: the sitemap publishes `/private-dining/` and `/menu/`, and both return 404 on the live site. Those broken indexed URLs should be removed from the sitemap before this project passes final review.
+The sitemap/robots issue was fixed correctly: the sitemap now matches the intended primary Harbor & Hearth pages and no longer lists the previously flagged extra URLs. The core inn pages are live, responsive, on-brand, and free of placeholder content. But the deployment still includes live `/menu` and `/private-dining` pages with unrelated restaurant content, so the site remains out of scope for the approved Harbor & Hearth brief. Final result: FAIL until those stray routes are removed, redirected, or replaced with content that belongs to this project.
