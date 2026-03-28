@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Manrope } from 'next/font/google';
+import { Cormorant_Garamond, Public_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteChrome } from '@/components/site-chrome';
 
@@ -9,7 +9,7 @@ const headingFont = Cormorant_Garamond({
   variable: '--font-heading',
 });
 
-const bodyFont = Manrope({
+const bodyFont = Public_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-body',
@@ -18,86 +18,90 @@ const bodyFont = Manrope({
 const siteUrl = 'https://harbor-and-hearth.vercel.app';
 const siteTitle = 'Harbor & Hearth';
 const siteDescription =
-  'Harbor & Hearth is a live-fire restaurant and oyster bar in Portland, Maine, serving hearth-led seafood, cocktails, and intimate private dining in the Old Port.';
+  'Boutique bed and breakfast in Rockport, Maine with harbor-close rooms, seasonal breakfasts, and intimate coastal stays at Harbor & Hearth.';
 
-const localBusinessSchema = {
+const lodgingSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Restaurant',
-  '@id': `${siteUrl}/#restaurant`,
+  '@type': 'BedAndBreakfast',
+  '@id': `${siteUrl}/#inn`,
   name: siteTitle,
   description: siteDescription,
   url: siteUrl,
   image: `${siteUrl}/og.svg`,
   logo: `${siteUrl}/favicon.svg`,
-  telephone: '+1-207-555-0148',
+  telephone: '+1-207-555-0188',
   email: 'hello@harborandhearth.com',
-  servesCuisine: ['Seafood', 'Oyster Bar', 'Live-Fire Dining', 'Cocktails'],
-  priceRange: '$$$',
-  acceptsReservations: 'True',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '18 Wharf Lantern Lane',
-    addressLocality: 'Portland',
+    streetAddress: '12 Harbor Lane',
+    addressLocality: 'Rockport',
     addressRegion: 'ME',
-    postalCode: '04101',
+    postalCode: '04856',
     addressCountry: 'US',
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 43.6567,
-    longitude: -70.2549,
+    latitude: 44.1842,
+    longitude: -69.0767,
   },
+  priceRange: '$$$',
+  checkinTime: '15:00',
+  checkoutTime: '11:00',
+  amenityFeature: [
+    {
+      '@type': 'LocationFeatureSpecification',
+      name: 'Seasonal breakfast included',
+      value: true,
+    },
+    {
+      '@type': 'LocationFeatureSpecification',
+      name: 'Free on-site parking',
+      value: true,
+    },
+    {
+      '@type': 'LocationFeatureSpecification',
+      name: 'Free Wi-Fi',
+      value: true,
+    },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday'],
-      opens: '17:00',
-      closes: '21:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Friday', 'Saturday'],
-      opens: '17:00',
-      closes: '22:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Sunday',
-      opens: '16:30',
-      closes: '20:30',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '08:00',
+      closes: '19:00',
     },
   ],
   areaServed: [
     {
       '@type': 'City',
-      name: 'Portland, Maine',
+      name: 'Rockport, Maine',
     },
     {
       '@type': 'Place',
-      name: 'Old Port, Portland, Maine',
+      name: 'Midcoast Maine',
     },
     {
       '@type': 'Place',
-      name: 'Casco Bay',
+      name: 'Rockport Harbor',
     },
   ],
-  sameAs: [siteUrl],
+  sameAs: [],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
-  description:
-    'Book Harbor & Hearth, a live-fire restaurant in Portland, Maine with an oyster bar, seafood, cocktails, and intimate private dining in the Old Port.',
+  title: 'Boutique Bed and Breakfast in Rockport, Maine | Harbor & Hearth',
+  description: siteDescription,
   keywords: [
-    'live-fire restaurant Portland Maine',
-    'Portland Maine restaurant',
-    'oyster bar Portland Maine',
-    'seafood restaurant Old Port Portland',
-    'private dining Portland Maine',
-    'date night restaurant Portland Maine',
-    'Old Port restaurant Portland Maine',
-    'Portland Maine seafood restaurant',
+    'boutique bed and breakfast Rockport Maine',
+    'Rockport Maine bed and breakfast',
+    'boutique inn Rockport Maine',
+    'places to stay in Rockport Maine',
+    'harbor hotel Rockport Maine',
+    'coastal Maine getaway',
+    'romantic getaway Rockport Maine',
+    'small inn Midcoast Maine',
     'Harbor and Hearth',
   ],
   applicationName: siteTitle,
@@ -108,9 +112,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
+    title: 'Boutique Bed and Breakfast in Rockport, Maine | Harbor & Hearth',
     description:
-      'Book Harbor & Hearth in Portland, Maine for oysters, live-fire seafood, cocktails, and intimate private dining in the Old Port.',
+      'Book a harbor-close boutique B&B stay in Rockport, Maine with thoughtful rooms, seasonal breakfast, and a restored captain’s house atmosphere.',
     siteName: siteTitle,
     locale: 'en_US',
     images: [
@@ -118,15 +122,15 @@ export const metadata: Metadata = {
         url: '/og.svg',
         width: 1200,
         height: 630,
-        alt: 'Harbor & Hearth live-fire restaurant and oyster bar in Portland, Maine',
+        alt: 'Harbor & Hearth boutique bed and breakfast in Rockport, Maine',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Live-Fire Restaurant Portland Maine | Harbor & Hearth',
+    title: 'Boutique Bed and Breakfast in Rockport, Maine | Harbor & Hearth',
     description:
-      'Portland, Maine live-fire restaurant and oyster bar with Casco Bay oysters, seafood, cocktails, and private dining.',
+      'Stay near Rockport Harbor in a restored captain’s house with seasonal breakfast and intimate coastal rooms.',
     images: ['/og.svg'],
   },
   icons: {
@@ -144,7 +148,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-text antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingSchema) }}
         />
         <SiteChrome>{children}</SiteChrome>
       </body>

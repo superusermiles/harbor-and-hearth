@@ -20,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/menu/`,
+      url: `${baseUrl}/rooms/`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/private-dining/`,
+      url: `${baseUrl}/experiences/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -35,7 +35,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/contact/`,
       lastModified,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/private-dining/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/menu/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.3,
     },
   ];
 }
